@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>닥터프로아 경남지사 공식 자재 스토어 & 스마트 소요량 계산기</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#183124',
+              darker: '#102219',
+              mid: '#234735',
+              lime: '#9ED12E',
+              limeHover: '#8BC01F',
+              bg: '#F4F7F5',
+            }
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F7F5;
+      color: #1F2937;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F4F7F5; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-lime selection:text-brand-dark">
+
+  <!-- ==================== 1. 상단 헤더 ==================== -->
+  <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        <!-- 브랜드 타이틀 -->
+        <a href="#" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-lime flex items-center justify-center text-brand-dark font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+            DF
+          </div>
+          <div class="flex flex-col">
+            <span class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight text-white leading-tight">닥터프로아 경남지사 공식 자재 스토어</span>
+            <span class="text-[11px] sm:text-xs text-gray-300 font-medium hidden sm:block">소량(2L·4L·10L) 셀프 관리부터 대량(20L·200L·1000L) 본사 직배송 행사가까지</span>
+          </div>
+        </a>
+
+        <!-- 우측 액션 버튼 -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button onclick="openQuoteDrawer()" class="relative inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-brand-lime text-brand-dark hover:bg-brand-limeHover font-extrabold text-xs sm:text-sm transition-colors shadow-sm" aria-label="견적서 열기">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span class="hidden sm:inline">견적서</span>
+            <span id="header-quote-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-dark text-brand-lime text-[11px] font-extrabold">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 히어로 섹션 ==================== -->
+  <section class="relative bg-gradient-to-br from-brand-darker via-brand-dark to-brand-mid text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#9ED12E 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-lime text-xs sm:text-sm font-bold mb-4">
+          <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse"></span>
+          <span>2L·4L·10L 소량 판매 오픈 · 20L 이상 약 15% 행사가 적용</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          카페·상가 소량 셀프 관리부터<br />
+          <span class="text-brand-lime">대형 공장 대량 직배송</span>까지 한 번에
+        </h1>
+        <p class="text-sm sm:text-base text-gray-200 leading-relaxed mb-7">
+          시공 면적만 입력하면 2L~1000L 중 <strong>가장 저렴한 최적 용량 조합</strong>을 10초 만에 자동 계산해 드립니다. 복잡한 회원가입 없이 카톡·문자 간편 발주와 세금계산서 발행을 지원합니다.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#calculator" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-extrabold text-sm sm:text-base shadow-lg shadow-brand-lime/20 transition-all">
+            <span>🧮</span>
+            <span>10초 스마트 소요량 계산기</span>
+          </a>
+          <a href="#products" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition-all">
+            <span>주력 3종 케미컬 보기</span>
+          </a>
+          <a href="#sets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition-all">
+            <span>2단계 추천 세트</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 주력 3종 케미컬 쇼케이스 ==================== -->
+  <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="mb-8">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-brand-mid bg-brand-lime/25 px-3 py-1 rounded-full">Core 3-Lineup</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2.5">경남지사 주력 케미컬 3종</h2>
+      <p class="text-sm sm:text-base text-gray-600 mt-1">원하는 용량(2L~1000L)을 선택해 실시간 판매가와 20L 이상 행사가(약 15% 할인)를 바로 확인하세요. (모든 가격 부가세 포함)</p>
+    </div>
+
+    <div id="product-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- JS로 3개 제품 카드 렌더링 -->
+    </div>
+  </section>
+
+  <!-- ==================== 4. 추천 2단계 세트 상품 ==================== -->
+  <section id="sets" class="bg-white border-y border-gray-200 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-dark bg-brand-lime px-3 py-1 rounded-full">Recommended 2-Step Sets</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2.5">현장 맞춤 2단계 세트 추천</h2>
+        <p class="text-sm sm:text-base text-gray-600 mt-1">강화제 도포 후 실러로 마감하면 분진 차단과 오염 방어 효과가 2배로 높아지며, 합배송으로 착불 택배비도 아낄 수 있습니다. (모든 가격 부가세 포함)</p>
+      </div>
+
+      <div id="bundle-sets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- JS로 2개 세트 카드 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 10초 스마트 소요량 & 최저가 조합 계산기 ==================== -->
+  <section id="calculator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-brand-dark bg-brand-lime px-3 py-1 rounded-full">Smart Optimal Calculator</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2.5">10초 스마트 소요량 & 최저가 용량 조합 계산기</h2>
+      <p class="text-sm sm:text-base text-gray-600 mt-2">
+        면적과 바닥 상태만 고르시면 2L·4L·10L·20L·200L·1000L 중 <strong>행사가 기준 가장 경제적인 용량 조합</strong>을 자동으로 찾아드립니다. (모든 금액 부가세 포함)
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <!-- 좌측: 입력 패널 -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6">
+        <!-- 1. 제품 선택 -->
+        <div>
+          <label for="calc-product" class="block text-sm font-extrabold text-brand-dark mb-2">1. 케미컬 선택</label>
+          <select id="calc-product" class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-gray-300 text-brand-dark font-bold focus:outline-none focus:ring-2 focus:ring-brand-dark">
+            <!-- JS 채움 -->
+          </select>
+        </div>
+
+        <!-- 2. 면적 입력 -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="calc-area" class="block text-sm font-extrabold text-brand-dark">2. 시공 바닥 면적</label>
+            <div class="inline-flex rounded-lg bg-gray-200 p-1 text-xs font-bold">
+              <button type="button" id="btn-unit-pyeong" onclick="setCalcUnit('pyeong')" class="px-3 py-1 rounded-md bg-brand-dark text-white transition-all">평 (坪)</button>
+              <button type="button" id="btn-unit-sqm" onclick="setCalcUnit('sqm')" class="px-3 py-1 rounded-md text-gray-700 hover:text-brand-dark transition-all">㎡ (제곱미터)</button>
+            </div>
+          </div>
+          <div class="relative">
+            <input type="number" id="calc-area" value="30" min="1" step="1" class="w-full px-4 py-3.5 pr-16 rounded-xl bg-white border border-gray-300 text-xl font-extrabold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-dark" placeholder="면적 입력" />
+            <span id="calc-unit-suffix" class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-500">평</span>
+          </div>
+          <p id="calc-area-hint" class="text-xs text-gray-500 mt-1.5 font-medium">≈ 99.2 ㎡ (1평 = 3.3058㎡ 자동 환산)</p>
+        </div>
+
+        <!-- 3. 바닥 상태 -->
+        <div>
+          <label class="block text-sm font-extrabold text-brand-dark mb-2">3. 바닥 상태 (흡수율 기준)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-rate="5" class="cond-btn px-3.5 py-3 rounded-xl border text-left transition-all bg-white border-gray-200 hover:border-brand-dark">
+              <div class="text-sm font-bold text-brand-dark">거친/노후 바닥</div>
+              <div class="text-xs text-gray-500 mt-0.5">흡수 많음 (5㎡/L)</div>
+            </button>
+            <button type="button" data-rate="7.5" class="cond-btn active px-3.5 py-3 rounded-xl border-2 text-left transition-all bg-brand-dark text-white border-brand-dark shadow-sm">
+              <div class="text-sm font-bold">보통 바닥 (표준)</div>
+              <div class="text-xs text-gray-300 mt-0.5">일반 콘크리트 (7.5㎡/L)</div>
+            </button>
+            <button type="button" data-rate="10" class="cond-btn px-3.5 py-3 rounded-xl border text-left transition-all bg-white border-gray-200 hover:border-brand-dark">
+              <div class="text-sm font-bold text-brand-dark">매끄러운/폴리싱</div>
+              <div class="text-xs text-gray-500 mt-0.5">흡수 적음 (10㎡/L)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. 도포 횟수 -->
+        <div>
+          <label class="block text-sm font-extrabold text-brand-dark mb-2">4. 도포 횟수</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-coats="1" class="coat-btn active px-4 py-3 rounded-xl border-2 text-left transition-all bg-brand-dark text-white border-brand-dark shadow-sm">
+              <div class="text-sm font-bold">1회 도포 (기본)</div>
+              <div class="text-xs text-gray-300 mt-0.5">표준 1차 시공 기준</div>
+            </button>
+            <button type="button" data-coats="2" class="coat-btn px-4 py-3 rounded-xl border text-left transition-all bg-white border-gray-200 hover:border-brand-dark">
+              <div class="text-sm font-bold text-brand-dark">2회 도포 (재도포 포함)</div>
+              <div class="text-xs text-gray-500 mt-0.5">2차는 2배 면적(10~20㎡/L) 적용</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측: 최적 조합 결과 카드 -->
+      <div class="lg:col-span-5 bg-brand-dark text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-44 h-44 bg-brand-lime/10 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/15">
+          <div>
+            <span class="text-xs font-bold text-brand-lime uppercase tracking-wider">Optimal Combination</span>
+            <h3 id="res-product-name" class="text-xl font-extrabold mt-0.5">닥터리크리트</h3>
+          </div>
+          <span id="res-coats-badge" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-brand-lime">1회 도포</span>
+        </div>
+
+        <!-- 필요 용량 및 추천 조합 -->
+        <div class="space-y-4 mb-5">
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-gray-300">시공 면적</span>
+            <span id="res-area-text" class="font-bold text-white">30평 (99.2㎡)</span>
+          </div>
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-gray-300">예상 필요 용량</span>
+            <span id="res-req-liters" class="font-extrabold text-brand-lime text-base">13.2 L</span>
+          </div>
+
+          <!-- 최적 용량 조합 리스트 -->
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+            <div class="text-xs text-gray-300 mb-2 font-semibold">추천 최저가 용량 조합</div>
+            <div id="res-combo-list" class="space-y-1.5 text-sm font-extrabold text-white">
+              <!-- JS 채움 -->
+            </div>
+          </div>
+
+          <!-- 스마트 절약 팁 콜아웃 (조건부 표시) -->
+          <div id="res-savings-tip" class="hidden p-3.5 rounded-xl bg-brand-lime/20 border border-brand-lime/50 text-xs text-brand-lime leading-relaxed font-semibold">
+            <!-- JS 채움 -->
+          </div>
+
+          <!-- 금액 요약 -->
+          <div class="pt-2 border-t border-white/15 space-y-1.5">
+            <div class="flex justify-between items-center text-xs text-gray-300">
+              <span>정상 판매가 합계</span>
+              <span id="res-regular-total" class="line-through">50,600원</span>
+            </div>
+            <div class="flex justify-between items-end">
+              <div>
+                <div class="text-xs font-bold text-brand-lime">행사가 적용 예상 금액 (부가세 포함)</div>
+                <div id="res-discount-badge" class="text-[11px] text-gray-300 mt-0.5">7,700원 절약</div>
+              </div>
+              <div id="res-promo-total" class="text-2xl sm:text-3xl font-extrabold text-white">42,900원</div>
+            </div>
+          </div>
+
+          <!-- 배송비 상태 배지 -->
+          <div id="res-shipping-badge" class="px-3.5 py-2.5 rounded-xl bg-white/10 text-xs font-bold text-gray-200 flex flex-col gap-1">
+            <span>🚚 배송 안내</span>
+            <span id="res-shipping-text" class="text-brand-lime leading-relaxed">본사 직배송 착불 (1,000만 원 이하 착불 / 초과 시 별도 협의)</span>
+          </div>
+        </div>
+
+        <!-- 버튼 2종 -->
+        <div class="space-y-2.5">
+          <button onclick="addCalculatedComboToQuote()" class="w-full py-3.5 px-4 rounded-xl bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-extrabold text-sm sm:text-base transition-all shadow-md">
+            추천 조합 견적서에 담기
+          </button>
+          <button onclick="copyCalcResult()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all">
+            📋 계산 결과 복사 (카톡·문자 전송용)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 푸터 ==================== -->
+  <footer class="bg-brand-darker text-gray-300 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div>
+        <div class="font-extrabold text-white text-base">닥터프로아 경남지사 공식 자재 스토어</div>
+        <p class="text-xs text-gray-400 mt-1">세금계산서 발행 가능 · 모든 가격 부가세 포함 · 경남지사 간편 상담 후 본사 직배송 출고</p>
+        <p class="text-xs text-gray-400 mt-1">본사 직배송 착불 (1,000만 원 이하 착불 / 초과 시 별도 협의)</p>
+        <p class="text-xs text-gray-400 mt-1">닥터프로아 경남지사 강회숙 · 010-4724-7706 · <a href="mailto:drfloor27@gmail.com" class="hover:text-white underline underline-offset-2">drfloor27@gmail.com</a></p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a href="tel:010-4724-7706" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-brand-lime transition-colors">
+          📞 전화 상담
+        </a>
+        <a href="sms:010-4724-7706" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-brand-lime transition-colors">
+          💬 문자 문의
+        </a>
+        <a href="https://drfloor.net/80" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors">
+          본사 공식 SHOP 바로가기 ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. 간편 발주 견적서 드로어 ==================== -->
+  <div id="quote-overlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm" onclick="closeQuoteDrawer()"></div>
+  <aside id="quote-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- 헤더 -->
+    <div class="bg-brand-dark text-white px-6 py-5 flex items-center justify-between shrink-0">
+      <div>
+        <h3 class="text-lg font-extrabold">간편 발주 견적서</h3>
+        <p class="text-xs text-gray-300 mt-0.5">행사가 자동 적용 · 부가세 포함 · 카톡/문자 간편 접수</p>
+      </div>
+      <button onclick="closeQuoteDrawer()" class="p-2 rounded-lg hover:bg-white/10 text-gray-300 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- 담긴 품목 리스트 -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-4">
+      <div id="quote-items-list" class="space-y-3">
+        <!-- JS 채움 -->
+      </div>
+
+      <!-- 배송비 정책 배너 -->
+      <div id="drawer-shipping-banner" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold leading-relaxed">
+        ※ 본사 직배송 착불 (1,000만 원 이하 착불 / 초과 시 별도 협의)
+      </div>
+    </div>
+
+    <!-- 하단 합계 & 액션 버튼 -->
+    <div class="bg-gray-50 p-5 border-t border-gray-200 space-y-3 shrink-0">
+      <div class="space-y-1 text-sm">
+        <div class="flex justify-between text-gray-500 text-xs">
+          <span>총 판매가</span>
+          <span id="drawer-regular-total">0원</span>
+        </div>
+        <div class="flex justify-between text-emerald-700 text-xs font-bold">
+          <span>행사가 할인 금액</span>
+          <span id="drawer-discount-total">-0원</span>
+        </div>
+        <div class="flex justify-between items-center pt-1.5 border-t border-gray-200">
+          <span class="font-extrabold text-brand-dark">예상 결제 금액<br/><span class="text-[11px] font-bold text-gray-500">행사가 · 부가세 포함</span></span>
+          <span id="drawer-promo-total" class="text-xl font-extrabold text-brand-dark">0원</span>
+        </div>
+      </div>
+
+      <button onclick="copyQuoteOrder()" class="w-full py-3.5 rounded-xl bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-extrabold text-sm transition-colors shadow-sm">
+        📋 발주/견적 내용 복사 (카톡·문자 전송용)
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="tel:010-4724-7706" class="py-2.5 rounded-xl bg-brand-dark hover:bg-brand-mid text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors">
+          📞 전화 상담
+        </a>
+        <a href="sms:010-4724-7706" class="py-2.5 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center gap-1 transition-colors">
+          💬 문자 문의
+        </a>
+      </div>
+      <a href="https://drfloor.net/80" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center gap-1 transition-colors">
+        <span>본사 공식 SHOP 바로가기 ↗</span>
+      </a>
+      <p class="text-[11px] text-center text-gray-500 leading-relaxed">닥터프로아 경남지사 강회숙 · 010-4724-7706 · drfloor27@gmail.com<br/>세금계산서 발행 가능 · 부가세 포함 · 경남지사 간편 상담 후 본사 직배송 출고</p>
+    </div>
+  </aside>
+
+  <!-- ==================== 8. 토스트 알림 ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-5 py-3 rounded-full bg-brand-darker text-white text-sm font-bold shadow-xl border border-brand-lime/40">
+    <span class="text-brand-lime">✓</span>
+    <span id="toast-msg">알림</span>
+  </div>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    // 1. 주력 3종 케미컬 정확한 데이터
+    const PRODUCTS = [
+      {
+        id: 'licrete',
+        name: '닥터리크리트 (Dr.Licrete)',
+        shortName: '닥터리크리트',
+        tagline: '가성비 시멘트 분진 방지제 · 침투성 콘크리트 표면강화제',
+        target: '공장·물류창고·카센터·시멘트 마당의 하얀 먼지(분진) 차단',
+        coverage: '1회 도포 5~10 ㎡/L (필요시 30분 후 재도포)',
+        color: '#1E3A8A',
+        capacities: [
+          { size: 2, regular: 7260, promo: 7260 },
+          { size: 4, regular: 13420, promo: 13420 },
+          { size: 10, regular: 34100, promo: 34100 },
+          { size: 20, regular: 50600, promo: 42900 },
+          { size: 200, regular: 506000, promo: 429000 },
+          { size: 1000, regular: 2530000, promo: 2145000 }
+        ]
+      },
+      {
+        id: 'creteli',
+        name: '닥터크리트-Li (DrCrete-Li)',
+        shortName: '닥터크리트-Li',
+        tagline: '프리미엄 리튬 바닥 강화제 · 백화 방지 & 고강도 강화',
+        target: '노출 콘크리트 카페·상가·고급 공장 (하얀 백화 얼룩 없이 단단하게)',
+        coverage: '1회 도포 5~10 ㎡/L, 2회 재도포 10~20 ㎡/L',
+        color: '#15803D',
+        capacities: [
+          { size: 2, regular: 20460, promo: 20460 },
+          { size: 4, regular: 38820, promo: 38820 },
+          { size: 10, regular: 100100, promo: 100100 },
+          { size: 20, regular: 182600, promo: 155000 },
+          { size: 200, regular: 1826000, promo: 1550000 },
+          { size: 1000, regular: 9130000, promo: 7750000 }
+        ]
+      },
+      {
+        id: 'ultrasealer',
+        name: '닥터울트라실러 (Dr.Ultra Sealer)',
+        shortName: '닥터울트라실러',
+        tagline: '바닥 오염 차단 · 광택 보호제 (물·커피·기름 침투 방어)',
+        target: '카페 커피 얼룩 방지, 폴리싱 바닥 광택 유지 및 마감 보호',
+        coverage: '1회 도포 5~10 ㎡/L, 2회 재도포 10~20 ㎡/L',
+        color: '#78350F',
+        capacities: [
+          { size: 2, regular: 20680, promo: 20680 },
+          { size: 4, regular: 40260, promo: 40260 },
+          { size: 10, regular: 101200, promo: 101200 },
+          { size: 20, regular: 184800, promo: 157000 },
+          { size: 200, regular: 1848000, promo: 1570000 },
+          { size: 1000, regular: 9240000, promo: 7850000 }
+        ]
+      }
+    ];
+
+    // 추천 2단계 세트 데이터
+    const BUNDLES = [
+      {
+        id: 'cafe-set',
+        badge: '☕ 카페·상가 베스트',
+        title: '카페·상가 프리미엄 2단계 세트',
+        desc: '닥터크리트-Li(백화 없는 분진 차단) + 닥터울트라실러(커피 얼룩·광택 보호)',
+        items: ['creteli', 'ultrasealer'],
+        selectedSize: 4
+      },
+      {
+        id: 'warehouse-set',
+        badge: '🏭 창고·정비소 추천',
+        title: '창고·정비소 실속 분진+방오 세트',
+        desc: '닥터리크리트(가성비 분진 차단) + 닥터울트라실러(기름때·오염 방어)',
+        items: ['licrete', 'ultrasealer'],
+        selectedSize: 10
+      }
+    ];
+
+    const SHIPPING_POLICY_TEXT = '본사 직배송 착불 (1,000만 원 이하 착불 / 초과 시 별도 협의)';
+    const BULK_ORDER_THRESHOLD = 10000000; // 1,000만 원
+
+    // 상태 관리
+    const selectedProductCap = { licrete: 20, creteli: 20, ultrasealer: 20 };
+    let calcState = { productId: 'licrete', area: 30, unit: 'pyeong', rate: 7.5, coats: 1 };
+    let quoteCart = []; // { productId, size, qty }
+
+    // 헬퍼: 용량별 권장 시공 면적 텍스트
+    function getAreaTextForSize(size) {
+      const minSqm = size * 5;
+      const maxSqm = size * 10;
+      const minPy = Math.round(minSqm / 3.3058);
+      const maxPy = Math.round(maxSqm / 3.3058);
+      return `약 ${minPy.toLocaleString()}~${maxPy.toLocaleString()}평 (${minSqm.toLocaleString()}~${maxSqm.toLocaleString()}㎡)`;
+    }
+
+    // 2. 주력 3종 카드 렌더링
+    function renderProductCards() {
+      const grid = document.getElementById('product-cards-grid');
+      grid.innerHTML = PRODUCTS.map(p => {
+        const curSize = selectedProductCap[p.id];
+        const cap = p.capacities.find(c => c.size === curSize);
+        const hasDiscount = cap.promo < cap.regular;
+
+        return `
+          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-all flex flex-col overflow-hidden">
+            <!-- 상단 컬러 바 & 헤더 -->
+            <div class="p-6 pb-4 border-b border-gray-100">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white" style="background-color: ${p.color}">${p.shortName}</span>
+                ${hasDiscount ? `<span class="px-2.5 py-1 rounded-full bg-brand-lime/30 text-brand-dark text-[11px] font-extrabold">행사가 약 15% 할인</span>` : `<span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-[11px] font-bold">소량 셀프용</span>`}
+              </div>
+              <h3 class="text-xl font-extrabold text-brand-dark">${p.name}</h3>
+              <p class="text-xs font-bold text-brand-mid mt-1">${p.tagline}</p>
+              <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">${p.target}</p>
+            </div>
+
+            <!-- 용량 선택 필 & 가격 -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <div class="text-xs font-bold text-gray-500 mb-2">용량 선택 (2L ~ 1000L)</div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${p.capacities.map(c => {
+                    const isSelected = c.size === curSize;
+                    const isPromo = c.promo < c.regular;
+                    return `
+                      <button onclick="selectCardCapacity('${p.id}', ${c.size})" class="py-2 px-2 rounded-xl text-xs font-extrabold transition-all border ${isSelected ? 'bg-brand-dark text-brand-lime border-brand-dark shadow-sm' : 'bg-brand-bg text-gray-700 border-gray-200 hover:border-brand-dark'}">
+                        ${c.size}L ${isPromo ? '★' : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="mt-3 p-3 rounded-xl bg-brand-bg text-xs text-gray-700">
+                  <div class="font-bold text-brand-dark">📏 ${curSize}L 권장 시공 면적 (1회 기준)</div>
+                  <div class="mt-0.5 text-gray-600">${getAreaTextForSize(curSize)}</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-end justify-between mb-4">
+                  <span class="text-xs font-bold text-gray-500">${curSize}L 기준가</span>
+                  <div class="text-right">
+                    ${hasDiscount ? `<div class="text-xs text-gray-400 line-through">${cap.regular.toLocaleString()}원</div>` : ''}
+                    <div class="text-2xl font-extrabold text-brand-dark">${cap.promo.toLocaleString()}원</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="addToQuote('${p.id}', ${curSize}, 1)" class="py-3 rounded-xl bg-brand-dark hover:bg-brand-mid text-white text-xs sm:text-sm font-extrabold transition-colors">
+                    견적서에 담기
+                  </button>
+                  <button onclick="jumpToCalc('${p.id}')" class="py-3 rounded-xl bg-white border border-brand-dark text-brand-dark hover:bg-brand-bg text-xs sm:text-sm font-bold transition-colors">
+                    소요량 계산
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCardCapacity(productId, size) {
+      selectedProductCap[productId] = size;
+      renderProductCards();
+    }
+
+    // 3. 추천 2단계 세트 렌더링
+    function renderBundles() {
+      const grid = document.getElementById('bundle-sets-grid');
+      const sizes = [2, 4, 10, 20];
+
+      grid.innerHTML = BUNDLES.map(b => {
+        const p1 = PRODUCTS.find(p => p.id === b.items[0]);
+        const p2 = PRODUCTS.find(p => p.id === b.items[1]);
+        const c1 = p1.capacities.find(c => c.size === b.selectedSize);
+        const c2 = p2.capacities.find(c => c.size === b.selectedSize);
+        const regTotal = c1.regular + c2.regular;
+        const promoTotal = c1.promo + c2.promo;
+        const hasDiscount = promoTotal < regTotal;
+
+        return `
+          <div class="bg-brand-bg rounded-2xl p-6 border border-gray-200 flex flex-col justify-between gap-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-brand-dark text-brand-lime text-xs font-extrabold mb-2.5">${b.badge}</span>
+              <h3 class="text-xl font-extrabold text-brand-dark">${b.title}</h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1">${b.desc}</p>
+
+              <div class="mt-4">
+                <div class="text-xs font-bold text-gray-500 mb-2">세트 용량 선택</div>
+                <div class="grid grid-cols-4 gap-2">
+                  ${sizes.map(s => `
+                    <button onclick="selectBundleSize('${b.id}', ${s})" class="py-2 rounded-xl text-xs font-extrabold border transition-all ${b.selectedSize === s ? 'bg-brand-dark text-brand-lime border-brand-dark' : 'bg-white text-gray-700 border-gray-200 hover:border-brand-dark'}">
+                      ${s}L+${s}L
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-gray-500">${b.selectedSize}L + ${b.selectedSize}L 세트 (${getAreaTextForSize(b.selectedSize)})</div>
+                <div class="flex items-baseline gap-2 mt-0.5">
+                  ${hasDiscount ? `<span class="text-xs text-gray-400 line-through">${regTotal.toLocaleString()}원</span>` : ''}
+                  <span class="text-2xl font-extrabold text-brand-dark">${promoTotal.toLocaleString()}원</span>
+                </div>
+              </div>
+              <button onclick="addBundleToQuote('${b.id}')" class="px-5 py-3 rounded-xl bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-extrabold text-sm transition-colors shadow-sm shrink-0">
+                세트 견적서에 담기
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectBundleSize(bundleId, size) {
+      const b = BUNDLES.find(item => item.id === bundleId);
+      if (b) {
+        b.selectedSize = size;
+        renderBundles();
+      }
+    }
+
+    function addBundleToQuote(bundleId) {
+      const b = BUNDLES.find(item => item.id === bundleId);
+      if (!b) return;
+      b.items.forEach(pid => addToQuote(pid, b.selectedSize, 1, true));
+      showToast(`${b.title} (${b.selectedSize}L+${b.selectedSize}L)가 견적서에 담겼습니다.`);
+      openQuoteDrawer();
+    }
+
+    // 4. 스마트 최저가 용량 조합 알고리즘
+    function calculateOptimalCombo(product, requiredLiters) {
+      if (requiredLiters <= 0) {
+        return { combo: [], regularTotal: 0, promoTotal: 0, savingsTip: '' };
+      }
+
+      const target = Math.ceil(requiredLiters);
+      const capMap = {};
+      product.capacities.forEach(c => { capMap[c.size] = c; });
+
+      let count1000 = Math.floor(target / 1000);
+      let rem = target % 1000;
+      let count200 = Math.floor(rem / 200);
+      rem = rem % 200;
+      let count20 = Math.floor(rem / 20);
+      rem = rem % 20;
+
+      let smallCombo = [];
+      let savingsTip = '';
+
+      if (rem > 0) {
+        // rem (1~19L)에 대해 2L, 4L, 10L 조합 중 최저가 탐색
+        let bestSmall = { cost: Infinity, c10: 0, c4: 0, c2: 0 };
+        for (let c10 = 0; c10 <= 2; c10++) {
+          for (let c4 = 0; c4 <= 5; c4++) {
+            for (let c2 = 0; c2 <= 10; c2++) {
+              const vol = c10 * 10 + c4 * 4 + c2 * 2;
+              if (vol >= rem) {
+                const cost = c10 * capMap[10].promo + c4 * capMap[4].promo + c2 * capMap[2].promo;
+                if (cost < bestSmall.cost) {
+                  bestSmall = { cost, c10, c4, c2 };
+                }
+              }
+            }
+          }
+        }
+
+        // 소용량 조합 vs 20L 행사가 1통 비교
+        const price20 = capMap[20].promo;
+        if (price20 <= bestSmall.cost) {
+          count20 += 1;
+          const diff = bestSmall.cost - price20;
+          const smallDesc = [
+            bestSmall.c10 ? `10L×${bestSmall.c10}` : '',
+            bestSmall.c4 ? `4L×${bestSmall.c4}` : '',
+            bestSmall.c2 ? `2L×${bestSmall.c2}` : ''
+          ].filter(Boolean).join(' + ');
+
+          if (diff > 0) {
+            savingsTip = `💡 스마트 절약 팁: ${rem}L를 소용량(${smallDesc}, ${bestSmall.cost.toLocaleString()}원)으로 나누어 사는 것보다 20L 행사가(${price20.toLocaleString()}원) 1통을 선택하는 것이 ${diff.toLocaleString()}원 더 저렴하고 용량도 넉넉합니다!`;
+          }
+        } else {
+          if (bestSmall.c10) smallCombo.push({ size: 10, qty: bestSmall.c10 });
+          if (bestSmall.c4) smallCombo.push({ size: 4, qty: bestSmall.c4 });
+          if (bestSmall.c2) smallCombo.push({ size: 2, qty: bestSmall.c2 });
+        }
+      }
+
+      // 20L가 10통 모이면 200L로, 200L가 5통 모이면 1000L로 깔끔하게 합산
+      if (count20 >= 10) {
+        count200 += Math.floor(count20 / 10);
+        count20 = count20 % 10;
+      }
+      if (count200 >= 5) {
+        count1000 += Math.floor(count200 / 5);
+        count200 = count200 % 5;
+      }
+
+      const combo = [];
+      if (count1000 > 0) combo.push({ size: 1000, qty: count1000 });
+      if (count200 > 0) combo.push({ size: 200, qty: count200 });
+      if (count20 > 0) combo.push({ size: 20, qty: count20 });
+      combo.push(...smallCombo);
+
+      let regularTotal = 0;
+      let promoTotal = 0;
+      combo.forEach(item => {
+        regularTotal += capMap[item.size].regular * item.qty;
+        promoTotal += capMap[item.size].promo * item.qty;
+      });
+
+      return { combo, regularTotal, promoTotal, savingsTip };
+    }
+
+    // 5. 계산기 초기화 및 업데이트
+    function initCalculator() {
+      const sel = document.getElementById('calc-product');
+      sel.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name} — ${p.tagline}</option>`).join('');
+      sel.addEventListener('change', e => {
+        calcState.productId = e.target.value;
+        updateCalculator();
+      });
+
+      document.getElementById('calc-area').addEventListener('input', e => {
+        const v = parseFloat(e.target.value);
+        calcState.area = isNaN(v) || v < 0 ? 0 : v;
+        updateCalculator();
+      });
+
+      document.querySelectorAll('.cond-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cond-btn').forEach(b => {
+            b.className = 'cond-btn px-3.5 py-3 rounded-xl border text-left transition-all bg-white border-gray-200 hover:border-brand-dark';
+            b.querySelector('div:first-child').className = 'text-sm font-bold text-brand-dark';
+            b.querySelector('div:last-child').className = 'text-xs text-gray-500 mt-0.5';
+          });
+          btn.className = 'cond-btn active px-3.5 py-3 rounded-xl border-2 text-left transition-all bg-brand-dark text-white border-brand-dark shadow-sm';
+          btn.querySelector('div:first-child').className = 'text-sm font-bold';
+          btn.querySelector('div:last-child').className = 'text-xs text-gray-300 mt-0.5';
+          calcState.rate = parseFloat(btn.dataset.rate);
+          updateCalculator();
+        });
+      });
+
+      document.querySelectorAll('.coat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.coat-btn').forEach(b => {
+            b.className = 'coat-btn px-4 py-3 rounded-xl border text-left transition-all bg-white border-gray-200 hover:border-brand-dark';
+            b.querySelector('div:first-child').className = 'text-sm font-bold text-brand-dark';
+            b.querySelector('div:last-child').className = 'text-xs text-gray-500 mt-0.5';
+          });
+          btn.className = 'coat-btn active px-4 py-3 rounded-xl border-2 text-left transition-all bg-brand-dark text-white border-brand-dark shadow-sm';
+          btn.querySelector('div:first-child').className = 'text-sm font-bold';
+          btn.querySelector('div:last-child').className = 'text-xs text-gray-300 mt-0.5';
+          calcState.coats = parseInt(btn.dataset.coats, 10);
+          updateCalculator();
+        });
+      });
+
+      updateCalculator();
+    }
+
+    function setCalcUnit(unit) {
+      if (calcState.unit === unit) return;
+      const input = document.getElementById('calc-area');
+      const cur = parseFloat(input.value) || 0;
+      if (unit === 'sqm') {
+        calcState.area = Math.round(cur * 3.3058);
+        document.getElementById('btn-unit-sqm').className = 'px-3 py-1 rounded-md bg-brand-dark text-white transition-all';
+        document.getElementById('btn-unit-pyeong').className = 'px-3 py-1 rounded-md text-gray-700 hover:text-brand-dark transition-all';
+        document.getElementById('calc-unit-suffix').textContent = '㎡';
+      } else {
+        calcState.area = Math.round(cur / 3.3058);
+        document.getElementById('btn-unit-pyeong').className = 'px-3 py-1 rounded-md bg-brand-dark text-white transition-all';
+        document.getElementById('btn-unit-sqm').className = 'px-3 py-1 rounded-md text-gray-700 hover:text-brand-dark transition-all';
+        document.getElementById('calc-unit-suffix').textContent = '평';
+      }
+      calcState.unit = unit;
+      input.value = calcState.area;
+      updateCalculator();
+    }
+
+    function getCurrentCalcResult() {
+      const product = PRODUCTS.find(p => p.id === calcState.productId);
+      const sqm = calcState.unit === 'pyeong' ? calcState.area * 3.3058 : calcState.area;
+      const pyeong = calcState.unit === 'pyeong' ? calcState.area : calcState.area / 3.3058;
+      let reqLiters = sqm / calcState.rate;
+      if (calcState.coats === 2) {
+        reqLiters += sqm / (calcState.rate * 2);
+      }
+      const opt = calculateOptimalCombo(product, reqLiters);
+      return { product, sqm, pyeong, reqLiters, ...opt };
+    }
+
+    function updateCalculator() {
+      const res = getCurrentCalcResult();
+
+      document.getElementById('calc-area-hint').textContent =
+        calcState.unit === 'pyeong'
+          ? `≈ ${res.sqm.toFixed(1)} ㎡ (1평 = 3.3058㎡ 자동 환산)`
+          : `≈ ${res.pyeong.toFixed(1)} 평 (1평 = 3.3058㎡ 자동 환산)`;
+
+      document.getElementById('res-product-name').textContent = res.product.shortName;
+      document.getElementById('res-coats-badge').textContent = calcState.coats === 1 ? '1회 도포' : '2회 도포';
+      document.getElementById('res-area-text').textContent = `${Math.round(res.pyeong).toLocaleString()}평 (${res.sqm.toFixed(1)}㎡)`;
+      document.getElementById('res-req-liters').textContent = `${res.reqLiters.toFixed(1)} L`;
+
+      const comboEl = document.getElementById('res-combo-list');
+      if (res.combo.length === 0) {
+        comboEl.innerHTML = `<div class="text-gray-400 font-normal">면적을 입력해 주세요.</div>`;
+      } else {
+        comboEl.innerHTML = res.combo.map(item => {
+          const cap = res.product.capacities.find(c => c.size === item.size);
+          return `
+            <div class="flex justify-between items-center">
+              <span>• ${item.size}L × ${item.qty}통</span>
+              <span class="text-brand-lime">${(cap.promo * item.qty).toLocaleString()}원</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const tipEl = document.getElementById('res-savings-tip');
+      if (res.savingsTip) {
+        tipEl.textContent = res.savingsTip;
+        tipEl.classList.remove('hidden');
+      } else {
+        tipEl.classList.add('hidden');
+      }
+
+      const discount = res.regularTotal - res.promoTotal;
+      document.getElementById('res-regular-total').textContent = `${res.regularTotal.toLocaleString()}원`;
+      document.getElementById('res-promo-total').textContent = `${res.promoTotal.toLocaleString()}원`;
+      document.getElementById('res-discount-badge').textContent = discount > 0 ? `정상가 대비 ${discount.toLocaleString()}원 절약` : '소용량 정가 기준';
+
+      document.getElementById('res-shipping-text').textContent = SHIPPING_POLICY_TEXT;
+    }
+
+    function jumpToCalc(productId) {
+      calcState.productId = productId;
+      document.getElementById('calc-product').value = productId;
+      updateCalculator();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+      showToast('계산기에 제품이 선택되었습니다.');
+    }
+
+    function addCalculatedComboToQuote() {
+      const res = getCurrentCalcResult();
+      if (res.combo.length === 0) {
+        showToast('시공 면적을 1 이상 입력해 주세요.');
+        return;
+      }
+      res.combo.forEach(item => addToQuote(res.product.id, item.size, item.qty, true));
+      showToast('추천 최저가 조합이 견적서에 담겼습니다.');
+      openQuoteDrawer();
+    }
+
+    function copyCalcResult() {
+      const res = getCurrentCalcResult();
+      if (res.combo.length === 0) {
+        showToast('면적을 먼저 입력해 주세요.');
+        return;
+      }
+      const condName = calcState.rate === 5 ? '거친/노후 바닥' : (calcState.rate === 7.5 ? '보통 바닥' : '매끄러운/폴리싱');
+      const comboLines = res.combo.map(i => `  - ${res.product.shortName} ${i.size}L × ${i.qty}통`).join('\n');
+      const text = [
+        `[닥터프로아 경남지사 스마트 소요량 계산 결과]`,
+        `• 제품: ${res.product.name}`,
+        `• 면적: ${Math.round(res.pyeong)}평 (${res.sqm.toFixed(1)}㎡) / ${condName} / ${calcState.coats}회 도포`,
+        `• 예상 필요량: ${res.reqLiters.toFixed(1)}L`,
+        `• 추천 최저가 조합:`,
+        comboLines,
+        `• 예상 결제 금액(행사가, 부가세 포함): ${res.promoTotal.toLocaleString()}원`,
+        `• 배송 안내: ${SHIPPING_POLICY_TEXT}`,
+        `• 접수처: 닥터프로아 경남지사 강회숙 (010-4724-7706 / drfloor27@gmail.com)`,
+        `※ 세금계산서 발행 및 본사 직배송 발주 문의드립니다.`
+      ].join('\n');
+
+      copyToClipboard(text, '계산 결과가 복사되었습니다! 카톡·문자에 붙여넣기 하세요.');
+    }
+
+    // 6. 견적서(장바구니) 드로어 로직
+    function addToQuote(productId, size, qty, silent = false) {
+      const existing = quoteCart.find(i => i.productId === productId && i.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        quoteCart.push({ productId, size, qty });
+      }
+      renderQuoteDrawer();
+      if (!silent) showToast(`견적서에 ${size}L ${qty}통이 담겼습니다.`);
+    }
+
+    function updateQuoteQty(productId, size, delta) {
+      const item = quoteCart.find(i => i.productId === productId && i.size === size);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        quoteCart = quoteCart.filter(i => !(i.productId === productId && i.size === size));
+      }
+      renderQuoteDrawer();
+    }
+
+    function removeQuoteItem(productId, size) {
+      quoteCart = quoteCart.filter(i => !(i.productId === productId && i.size === size));
+      renderQuoteDrawer();
+    }
+
+    function renderQuoteDrawer() {
+      const totalCount = quoteCart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById('header-quote-badge').textContent = totalCount;
+
+      const listEl = document.getElementById('quote-items-list');
+      if (quoteCart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 bg-brand-bg rounded-xl border border-dashed border-gray-300 text-sm text-gray-500">
+            담긴 자재가 없습니다.<br/>제품 카드나 계산기에서 자재를 담아주세요.
+          </div>
+        `;
+        document.getElementById('drawer-regular-total').textContent = '0원';
+        document.getElementById('drawer-discount-total').textContent = '-0원';
+        document.getElementById('drawer-promo-total').textContent = '0원';
+        updateShippingBanner(0);
+        return;
+      }
+
+      let regSum = 0;
+      let promoSum = 0;
+
+      listEl.innerHTML = quoteCart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        const cap = p.capacities.find(c => c.size === item.size);
+        const lineReg = cap.regular * item.qty;
+        const linePromo = cap.promo * item.qty;
+        regSum += lineReg;
+        promoSum += linePromo;
+
+        return `
+          <div class="p-3.5 rounded-xl bg-brand-bg border border-gray-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-brand-dark">${p.shortName} <span class="text-brand-mid">${item.size}L</span></div>
+              <div class="text-xs text-gray-600 mt-0.5">
+                ${cap.promo.toLocaleString()}원 × ${item.qty}통 = <strong class="text-brand-dark">${linePromo.toLocaleString()}원</strong>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex items-center bg-white rounded-lg border border-gray-300 p-0.5">
+                <button onclick="updateQuoteQty('${item.productId}', ${item.size}, -1)" class="w-6 h-6 text-xs font-bold text-gray-600 hover:bg-gray-100 rounded">-</button>
+                <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                <button onclick="updateQuoteQty('${item.productId}', ${item.size}, 1)" class="w-6 h-6 text-xs font-bold text-gray-600 hover:bg-gray-100 rounded">+</button>
+              </div>
+              <button onclick="removeQuoteItem('${item.productId}', ${item.size})" class="p-1.5 text-gray-400 hover:text-red-500" aria-label="삭제">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const discountSum = regSum - promoSum;
+      document.getElementById('drawer-regular-total').textContent = `${regSum.toLocaleString()}원`;
+      document.getElementById('drawer-discount-total').textContent = `-${discountSum.toLocaleString()}원`;
+      document.getElementById('drawer-promo-total').textContent = `${promoSum.toLocaleString()}원`;
+      updateShippingBanner(promoSum);
+    }
+
+    function updateShippingBanner(promoSum) {
+      const banner = document.getElementById('drawer-shipping-banner');
+      if (promoSum > BULK_ORDER_THRESHOLD) {
+        banner.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-700 font-semibold leading-relaxed';
+        banner.textContent = '※ 1,000만 원 초과 대량 주문은 배송비 별도 협의가 가능합니다.';
+      } else {
+        banner.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold leading-relaxed';
+        banner.textContent = `※ ${SHIPPING_POLICY_TEXT}`;
+      }
+    }
+
+    function openQuoteDrawer() {
+      document.getElementById('quote-overlay').classList.remove('hidden');
+      document.getElementById('quote-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeQuoteDrawer() {
+      document.getElementById('quote-overlay').classList.add('hidden');
+      document.getElementById('quote-drawer').classList.add('translate-x-full');
+    }
+
+    function copyQuoteOrder() {
+      if (quoteCart.length === 0) {
+        showToast('견적서에 담긴 품목이 없습니다.');
+        return;
+      }
+      let promoSum = 0;
+      const lines = quoteCart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        const cap = p.capacities.find(c => c.size === item.size);
+        const sum = cap.promo * item.qty;
+        promoSum += sum;
+        return `- ${p.shortName} ${item.size}L × ${item.qty}통 (${sum.toLocaleString()}원)`;
+      }).join('\n');
+
+      const text = [
+        `[닥터프로아 경남지사 간편 발주 견적서]`,
+        lines,
+        `• 예상 결제 금액(행사가, 부가세 포함): ${promoSum.toLocaleString()}원`,
+        `• 배송 조건: ${SHIPPING_POLICY_TEXT}`,
+        `• 접수처: 닥터프로아 경남지사 강회숙 (010-4724-7706 / drfloor27@gmail.com)`,
+        `※ 세금계산서 발행 / 본사 직배송 발주 요청드립니다.`
+      ].join('\n');
+
+      copyToClipboard(text, '발주/견적 내용이 복사되었습니다! 카톡이나 문자에 붙여넣기 하세요.');
+    }
+
+    // 7. 유틸리티
+    function copyToClipboard(text, msg) {
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(msg);
+        } catch (e) {
+          showToast('복사에 실패했습니다.');
+        }
+      };
+
+      if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 3000);
+    }
+
+    // 초기 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProductCards();
+      renderBundles();
+      initCalculator();
+      renderQuoteDrawer();
+    });
+  </script>
+</body>
+</html>
