@@ -23,7 +23,7 @@
 ## 페이지 구성
 
 1. **메인 `index.html`** — 첫 화면이 곧 `40년 바닥 시공 비용 절감 계산기`(간이 계산기, `assets/js/home-calc.js`).
-   상단 메뉴: 40년 계산기(#calc) · 바닥 진단기 · 장비·패드 SHOP · 공법·특허/인증(#certs) · 온라인 견적 문의(#contact).
+   상단 메뉴: 40년 비용계산(#calc) · 바닥 진단기 · 약품스토어(계산기)(store/) · 공법·특허/인증(#certs) · 블로그(blog.naver.com/drfloor_27) · 온라인 견적 문의(#contact).
    첫 화면·공유 미리보기 사진은 `assets/img/site-wide.jpg`(손 없는 공장 바닥 전경, 1440×1080)입니다.
    이어서 40년 원가 비교 → 진단기 안내 → 핵심 경쟁력 4 → 5대 공법·단가표 → 시공 사례 → **특허·인증 4칸** → 상담.
    지사장 인사말·개인 사진 섹션은 두지 않습니다.
@@ -31,6 +31,8 @@
    (에폭시 68,000원/㎡ vs P-Crete 스탠다드 45,000원/㎡, VAT 별도). 출처 표기: `현대건설 Tech Expo 소개 사례 기준`.
 3. **진단기 `diagnosis/index.html`** — Tailwind CDN, 단일 파일(외부 CSS/JS 없음). 현장 유형·면적·증상 체크로
    참고용 점수와 추천 공법·기준 단가·개략 예산을 안내. 카톡 공유 미리보기(Open Graph) 포함.
+4. **자재 스토어 `store/index.html`** — Tailwind CDN, 단일 파일. 주력 케미컬 3종·2단계 세트(2L+2L·4L+4L·10L+10L)와
+   소요량/최저가 조합 계산기(결과 복사 시 사용량 편차 주의사항 포함), 간편 발주 견적서 드로어.
 
 ## 특허·인증 4칸 (`#certs`)
 
@@ -52,7 +54,7 @@
 | 메인 간이 계산기 기준값 | `assets/js/home-calc.js` 의 `EPOXY_PER_M2` · `POLISH_PER_M2` · `TYPES` |
 | 계산기 절감 단가 | `calculator/index.html` 스크립트의 `SAVINGS_PER_M2` · 공법 단가 |
 | 인증서 이미지·문구 | `assets/img/cert-*.jpg` · `#certs` 안 `.cert-body` |
-| 장비·패드 SHOP 링크 | `index.html` 의 `https://www.drfloor.net/80` (네비·계산기 카드·푸터) |
+| 장비·패드 SHOP 링크 | `index.html` 의 `https://www.drfloor.net/80` (계산기 카드·푸터) · 약품스토어는 `store/index.html` |
 | 공법·단가표 | `#methods` 의 `<table class="price-table">` |
 | 상담 지역 목록 | `#contact` 안 `<ul class="chips">` |
 | 진단 단가·로직 | `diagnosis/index.html` 스크립트의 `FACILITIES` · `DAMAGE_SYMPTOMS` · 공법 데이터 |
@@ -69,6 +71,7 @@
 index.html                 (계산기가 첫 화면인 메인)
 calculator/index.html      (40년 비용 절감 계산기)
 diagnosis/index.html       (바닥 상태 자가 체크 & 맞춤 공법 가이드)
+store/index.html           (자재 스토어 · 소요량 계산기)
 assets/css/style.css
 assets/js/main.js          (헤더·메뉴·라이트박스·문의 폼)
 assets/js/home-calc.js     (메인 첫 화면 간이 계산기)

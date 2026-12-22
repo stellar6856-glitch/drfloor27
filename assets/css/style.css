@@ -321,7 +321,7 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 }
 .core-card h3{font-size:1.05rem;color:#fff;margin-bottom:10px;letter-spacing:-.03em}
 .core-card h3 small{display:block;font-size:.72rem;font-weight:700;color:var(--lime-lt);letter-spacing:.04em;margin-top:3px}
-.core-card p{font-size:.86rem;color:#AEB8AA;line-height:1.72;margin:0}
+.core-card p{font-size:.94rem;color:#AEB8AA;line-height:1.72;margin:0}
 .core-card p strong{color:#fff}
 
 .split{display:grid;gap:26px;align-items:center}
