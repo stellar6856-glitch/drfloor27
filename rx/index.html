@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바닥 닥터 — 30초 내 바닥 증상별 맞춤 처방전 | 닥터프로아 경남지사</title>
+  <style>
+    /* ==================== 디자인 토큰 및 기본 스타일 ==================== */
+    :root {
+      --primary: #183124;
+      --primary-dark: #102219;
+      --primary-mid: #234735;
+      --accent: #9ED12E;
+      --accent-hover: #8BC01F;
+      --bg: #F4F7F5;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --danger-bg: #FEF2F2;
+      --danger-text: #991B1B;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(24, 49, 36, 0.05);
+      --shadow-md: 0 8px 24px rgba(24, 49, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==================== 헤더 ==================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #FFFFFF;
+      padding: 28px 20px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(158, 209, 46, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(158, 209, 46, 0.45);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .app-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .app-subtitle {
+      font-size: 14px;
+      color: #D1DDD6;
+      max-width: 480px;
+      margin: 0 auto;
+      word-break: keep-all;
+    }
+
+    /* ==================== 메인 컨테이너 ==================== */
+    .main-container {
+      width: 100%;
+      max-width: 680px;
+      margin: -20px auto 40px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 24px 20px;
+    }
+
+    @media (min-width: 640px) {
+      .app-title { font-size: 32px; }
+      .app-subtitle { font-size: 15px; }
+      .card { padding: 32px; }
+    }
+
+    /* ==================== 진행률 바 ==================== */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .step-pill {
+      background: rgba(158, 209, 46, 0.22);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E5ECE8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 33.33%;
+    }
+
+    /* ==================== 스텝 화면 ==================== */
+    .step-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-question {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* 선택 카드 그리드 */
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      text-align: left;
+      transition: all 0.18s ease;
+      width: 100%;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary-mid);
+      background: #FAFDFB;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: #F1F8F4;
+      box-shadow: 0 0 0 3px rgba(158, 209, 46, 0.25);
+    }
+
+    .option-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .option-icon {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    .option-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .option-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .check-indicator {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .option-card.radio .check-indicator {
+      border-radius: 50%;
+    }
+
+    .option-card.selected .check-indicator {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--accent);
+    }
+
+    /* Step 3 면적 입력 */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 520px) {
+      .preset-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .preset-btn {
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--accent);
+    }
+
+    .input-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .area-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .area-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    .area-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(24, 49, 36, 0.1);
+    }
+
+    .area-unit {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .area-convert {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .cond-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .cond-btn {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .cond-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .cond-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .cond-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .cond-btn.active .cond-sub {
+      color: #D1DDD6;
+    }
+
+    /* 네비게이션 버튼 */
+    .wizard-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #EDF2EF;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 800;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #DFE8E3;
+    }
+
+    .btn-primary {
+      flex: 2;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(24, 49, 36, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-mid);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ==================== 처방전 결과 화면 ==================== */
+    .result-section {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .result-section.active {
+      display: block;
+    }
+
+    .rx-sheet {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .rx-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 22px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .rx-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .rx-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rx-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #F8FAF9;
+      padding: 16px 20px;
+      border-bottom: 1px dashed var(--border-strong);
+      font-size: 13px;
+    }
+
+    .rx-meta-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .rx-meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .rx-meta-val {
+      font-weight: 800;
+      color: var(--primary);
+      word-break: keep-all;
+    }
+
+    .rx-body {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .rx-block-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rx-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .diagnosis-box {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      color: #2D3748;
+      word-break: keep-all;
+    }
+
+    /* 전문 시공(DF 폴리싱) 강조 카드 */
+    .pro-card {
+      background: linear-gradient(135deg, #183124 0%, #234735 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 2px solid var(--accent);
+    }
+
+    .pro-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pro-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .pro-desc {
+      font-size: 13.5px;
+      color: #E2ECE6;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .pro-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #F4F7F5;
+    }
+
+    /* 자재 처방 카드 */
+    .product-rx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-rx-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #FFFFFF;
+    }
+
+    .prod-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .prod-step-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(158, 209, 46, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .prod-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .prod-role {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .prod-combo-box {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .prod-combo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .prod-combo-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .promo-tag {
+      background: var(--primary);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .savings-tip {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 12px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    /* 총 견적 요약 */
+    .total-summary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .total-label {
+      font-size: 13px;
+      color: #D1DDD6;
+      font-weight: 700;
+    }
+
+    .total-price {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .shipping-note {
+      font-size: 12px;
+      color: #E2ECE6;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* 사전 테스트용 서브 카드 */
+    .test-box {
+      margin-top: 14px;
+      background: #FAFDFB;
+      border: 1.5px dashed var(--primary-mid);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .test-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .test-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* 3단계 가이드 */
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .guide-step {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .guide-text {
+      font-size: 13px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .safety-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12px;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+
+    /* 결과 액션 버튼 */
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-cta-main {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(158, 209, 46, 0.35);
+      transition: background 0.15s ease;
+    }
+
+    .btn-cta-main:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      transition: background 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    .btn-row-extra .btn-outline {
+      font-size: 13px;
+      padding: 12px 8px;
+      gap: 4px;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .btn-outline.btn-kakao {
+      background: #FEE500;
+      border-color: #FEE500;
+      color: #3C1E1E;
+    }
+
+    .btn-outline.btn-kakao:hover {
+      background: #FDD835;
+      border-color: #FDD835;
+    }
+
+    .btn-reset {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: #EDF2EF;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn-reset:hover {
+      color: var(--primary);
+      background: #E2EAE5;
+    }
+
+    /* ==================== 푸터 ==================== */
+    .app-footer {
+      background: var(--primary-dark);
+      color: #B7C7BE;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ==================== 토스트 알림 ==================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      border: 1px solid rgba(158, 209, 46, 0.5);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 상단 헤더 ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>닥터프로아 경남지사</span>
+      </div>
+      <h1 class="app-title">🩺 30초 바닥 닥터</h1>
+      <p class="app-subtitle">우리 바닥 증상만 고르면 딱 맞는 해결책과 자재 용량을 처방해 드립니다.</p>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 영역 ==================== -->
+  <main class="main-container">
+
+    <!-- 3단계 진단 위자드 카드 -->
+    <section id="wizard-card" class="card">
+      <!-- 진행률 표시 -->
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progress-label">1단계 · 공간 유형 선택</span>
+          <span id="progress-step" class="step-pill">1 / 3</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: 공간 유형 -->
+      <div id="step-1" class="step-panel active">
+        <h2 class="step-question">어떤 공간의 바닥을 관리하시나요?</h2>
+        <p class="step-desc">공간 특성에 따라 가장 적합한 약품과 시공 방식이 달라집니다. (1개 선택)</p>
+
+        <div class="option-grid">
+          <button type="button" class="option-card radio" data-space="cafe" onclick="selectSpace('cafe', this)">
+            <div class="option-icon">☕</div>
+            <div class="option-text">
+              <div class="option-title">카페 · 상가 · 공방</div>
+              <div class="option-sub">노출 콘크리트 인테리어, 음료 얼룩·먼지 관리</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+
+          <button type="button" class="option-card radio" data-space="auto" onclick="selectSpace('auto', this)">
+            <div class="option-icon">🔧</div>
+            <div class="option-text">
+              <div class="option-title">카센터 · 정비소 · 소형 작업실</div>
+              <div class="option-sub">타이어 자국, 기름때, 시멘트 가루 고민</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+
+          <button type="button" class="option-card radio" data-space="factory" onclick="selectSpace('factory', this)">
+            <div class="option-icon">🏭</div>
+            <div class="option-text">
+              <div class="option-title">공장 · 물류창고</div>
+              <div class="option-sub">지게차 운행, 넓은 면적 분진 및 내구성 관리</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+
+          <button type="button" class="option-card radio" data-space="parking" onclick="selectSpace('parking', this)">
+            <div class="option-icon">🚗</div>
+            <div class="option-text">
+              <div class="option-title">지하주차장 · 전원주택 마당/차고</div>
+              <div class="option-sub">차량 통행, 시멘트 마당 먼지 및 표면 보호</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: 바닥 고민 (복수 선택) -->
+      <div id="step-2" class="step-panel">
+        <h2 class="step-question">가장 큰 바닥 고민은 무엇인가요?</h2>
+        <p class="step-desc">해당되는 증상을 모두 선택해 주세요. (1개 이상 복수 선택 가능)</p>
+
+        <div class="option-grid">
+          <button type="button" class="option-card" data-symptom="dust" onclick="toggleSymptom('dust', this)">
+            <div class="option-icon">🌫️</div>
+            <div class="option-text">
+              <div class="option-title">하얀 시멘트 먼지(분진)가 계속 올라와요</div>
+              <div class="option-sub">청소해도 끝없이 날리는 시멘트 가루</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+
+          <button type="button" class="option-card" data-symptom="stain" onclick="toggleSymptom('stain', this)">
+            <div class="option-icon">💧</div>
+            <div class="option-text">
+              <div class="option-title">커피·음료·기름때 얼룩이 스며들어요</div>
+              <div class="option-sub">액체가 바닥에 흡수되어 지워지지 않는 오염</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+
+          <button type="button" class="option-card" data-symptom="epoxy" onclick="toggleSymptom('epoxy', this)">
+            <div class="option-icon">⚠️</div>
+            <div class="option-text">
+              <div class="option-title">기존 에폭시가 들뜨고 벗겨졌어요</div>
+              <div class="option-sub">갈라짐, 박리, 재시공 비용이 반복되는 상태</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+
+          <button type="button" class="option-card" data-symptom="dull" onclick="toggleSymptom('dull', this)">
+            <div class="option-icon">✨</div>
+            <div class="option-text">
+              <div class="option-title">바닥이 칙칙하고 광택이 없어요</div>
+              <div class="option-sub">은은한 광택과 깔끔한 표면 보호가 필요함</div>
+            </div>
+            <div class="check-indicator">✓</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: 면적 & 바닥 상태 -->
+      <div id="step-3" class="step-panel">
+        <h2 class="step-question">시공할 바닥 면적은 어느 정도인가요?</h2>
+        <p class="step-desc">대략적인 평수를 입력하시면 ㎡로 자동 환산해 최저가 용량 조합을 계산합니다.</p>
+
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="10" onclick="applyPreset(10, this)">10평 이하<br/><small>(소형)</small></button>
+          <button type="button" class="preset-btn active" data-preset="20" onclick="applyPreset(20, this)">20평<br/><small>(중형)</small></button>
+          <button type="button" class="preset-btn" data-preset="50" onclick="applyPreset(50, this)">50평<br/><small>(중대형)</small></button>
+          <button type="button" class="preset-btn" data-preset="150" onclick="applyPreset(150, this)">150평 이상<br/><small>(대형)</small></button>
+        </div>
+
+        <div class="input-box">
+          <label for="area-pyeong" class="input-label">직접 입력 (평)</label>
+          <div class="area-input-row">
+            <input type="number" id="area-pyeong" class="area-input" value="20" min="1" step="1" inputmode="numeric" />
+            <span class="area-unit">평</span>
+          </div>
+          <div id="area-sqm-text" class="area-convert">≈ 66.1 ㎡ (1평 = 3.3058㎡ 자동 환산)</div>
+        </div>
+
+        <div>
+          <span class="input-label">바닥 상태 (흡수율 기준 · 선택)</span>
+          <div class="cond-grid">
+            <button type="button" class="cond-btn" data-rate="5" onclick="selectRate(5, this)">
+              <div class="cond-title">거친/노후 바닥</div>
+              <div class="cond-sub">흡수 많음 (5㎡/L)</div>
+            </button>
+            <button type="button" class="cond-btn active" data-rate="7.5" onclick="selectRate(7.5, this)">
+              <div class="cond-title">보통 바닥 (표준)</div>
+              <div class="cond-sub">일반 콘크리트 (7.5㎡/L)</div>
+            </button>
+            <button type="button" class="cond-btn" data-rate="10" onclick="selectRate(10, this)">
+              <div class="cond-title">매끄러운 바닥</div>
+              <div class="cond-sub">흡수 적음 (10㎡/L)</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 위자드 하단 네비게이션 -->
+      <div class="wizard-nav">
+        <button type="button" id="btn-prev" class="btn-secondary" onclick="prevStep()" style="display: none;">이전</button>
+        <button type="button" id="btn-next" class="btn-primary" onclick="nextStep()" disabled>다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 공식 바닥 처방전 결과 화면 ==================== -->
+    <section id="result-section" class="result-section">
+      <div class="rx-sheet">
+        <!-- 처방전 헤더 -->
+        <div class="rx-header">
+          <div class="rx-top-row">
+            <span id="rx-no">상담 참고번호: RX-20261224</span>
+            <span id="rx-date">2026.12.24</span>
+          </div>
+          <h2 class="rx-title">📋 공식 바닥 처방전</h2>
+        </div>
+
+        <!-- 진단 기본 정보 -->
+        <div class="rx-meta-grid">
+          <div class="rx-meta-item">
+            <div class="rx-meta-label">진단 공간</div>
+            <div id="rx-space" class="rx-meta-val">-</div>
+          </div>
+          <div class="rx-meta-item">
+            <div class="rx-meta-label">시공 면적</div>
+            <div id="rx-area" class="rx-meta-val">-</div>
+          </div>
+          <div class="rx-meta-item full">
+            <div class="rx-meta-label">선택된 증상</div>
+            <div id="rx-symptoms" class="rx-meta-val">-</div>
+          </div>
+        </div>
+
+        <!-- 처방전 본문 -->
+        <div class="rx-body">
+          <!-- 섹션 1: 원인 진단 -->
+          <div>
+            <h3 class="rx-block-title"><span class="rx-num">1</span> 원인 진단</h3>
+            <div id="rx-diagnosis" class="diagnosis-box"></div>
+          </div>
+
+          <!-- 섹션 2: 맞춤 처방 자재 & 예상 견적 -->
+          <div>
+            <h3 class="rx-block-title"><span class="rx-num">2</span> 맞춤 처방 & 예상 견적</h3>
+            <div id="rx-prescription-area"></div>
+          </div>
+
+          <!-- 섹션 3: 3단계 셀프 도포 가이드 -->
+          <div>
+            <h3 class="rx-block-title"><span class="rx-num">3</span> <span id="rx-guide-title">초보자도 따라 하는 3단계 셀프 도포 가이드</span></h3>
+            <div id="rx-guide-list" class="guide-list"></div>
+            <div class="safety-note">
+              ⚠️ 안전 수칙: 작업 전 보호장갑·보안경·마스크를 착용하시고, 넓은 면적 도포 전 구석에 소량 테스트 후 진행하세요. (보관 온도: 영상 3℃~35℃)
+            </div>
+          </div>
+
+          <!-- 액션 버튼 -->
+          <div class="action-stack">
+            <button type="button" class="btn-cta-main" onclick="copyAndSms()">
+              📋 처방전 복사하고 문자 상담하기
+            </button>
+            <div class="btn-row-2">
+              <a href="tel:010-4724-7706" class="btn-outline">📞 바로 전화 상담</a>
+              <a href="https://drfloor27.com/store/" target="_blank" rel="noopener noreferrer" class="btn-outline">🛒 자재 스토어 바로가기</a>
+            </div>
+            <div class="btn-row-2 btn-row-extra">
+              <a href="https://open.kakao.com/o/s3nwqF2i" target="_blank" rel="noopener noreferrer" class="btn-outline btn-kakao">💬 카톡 1:1 오픈채팅 상담</a>
+              <a href="https://drfloor27.com/calculator/" target="_blank" rel="noopener noreferrer" class="btn-outline">🧮 40년 비용 계산기</a>
+            </div>
+            <button type="button" class="btn-reset" onclick="resetWizard()">↺ 다시 진단하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 푸터 ==================== -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">닥터프로아 경남지사</div>
+      <div class="footer-links">
+        홈페이지: <a href="https://drfloor27.com" target="_blank" rel="noopener noreferrer">drfloor27.com</a> |
+        카톡 1:1 상담: <a href="https://open.kakao.com/o/s3nwqF2i" target="_blank" rel="noopener noreferrer">오픈채팅방</a> |
+        문의: <a href="tel:010-4724-7706">010-4724-7706</a> |
+        이메일: <a href="mailto:drfloor27@gmail.com">drfloor27@gmail.com</a>
+      </div>
+      <div>창원·마산·진해·김해·양산 등 경남 지역 사진 사전 확인 후 방문 상담 협의</div>
+    </div>
+  </footer>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast">처방전이 복사되었습니다.</div>
+
+  <!-- ==================== Vanilla JavaScript ==================== -->
+  <script>
+    // 1. 제품 및 정확한 단가 데이터 (KRW)
+    const PRODUCTS = {
+      licrete: {
+        id: 'licrete',
+        name: '닥터리크리트 (Dr.Licrete)',
+        shortName: '닥터리크리트',
+        role: '가성비 시멘트 분진 방지 · 침투성 표면 강화',
+        capacities: [
+          { size: 2, regular: 7260, promo: 7260 },
+          { size: 4, regular: 13420, promo: 13420 },
+          { size: 10, regular: 34100, promo: 34100 },
+          { size: 20, regular: 50600, promo: 42900 },
+          { size: 200, regular: 506000, promo: 429000 },
+          { size: 1000, regular: 2530000, promo: 2145000 }
+        ]
+      },
+      creteli: {
+        id: 'creteli',
+        name: '닥터크리트-Li (DrCrete-Li)',
+        shortName: '닥터크리트-Li',
+        role: '프리미엄 리튬 강화 · 백화 현상 방지 & 분진 차단',
+        capacities: [
+          { size: 2, regular: 20460, promo: 20460 },
+          { size: 4, regular: 38820, promo: 38820 },
+          { size: 10, regular: 100100, promo: 100100 },
+          { size: 20, regular: 182600, promo: 155000 },
+          { size: 200, regular: 1826000, promo: 1550000 },
+          { size: 1000, regular: 9130000, promo: 7750000 }
+        ]
+      },
+      ultrasealer: {
+        id: 'ultrasealer',
+        name: '닥터울트라실러 (Dr.Ultra Sealer)',
+        shortName: '닥터울트라실러',
+        role: '커피·기름때 오염 차단 & 은은한 광택 보호',
+        capacities: [
+          { size: 2, regular: 20680, promo: 20680 },
+          { size: 4, regular: 40260, promo: 40260 },
+          { size: 10, regular: 101200, promo: 101200 },
+          { size: 20, regular: 184800, promo: 157000 },
+          { size: 200, regular: 1848000, promo: 1570000 },
+          { size: 1000, regular: 9240000, promo: 7850000 }
+        ]
+      }
+    };
+
+    const SPACE_LABELS = {
+      cafe: '카페 · 상가 · 공방 (노출 콘크리트)',
+      auto: '카센터 · 정비소 · 소형 작업실',
+      factory: '공장 · 물류창고',
+      parking: '지하주차장 · 전원주택 마당/차고'
+    };
+
+    const SYMPTOM_LABELS = {
+      dust: '시멘트 먼지(분진)',
+      stain: '커피·음료·기름때 얼룩',
+      epoxy: '기존 에폭시 들뜸/벗겨짐',
+      dull: '칙칙함·광택 저하'
+    };
+
+    const FREE_SHIPPING_THRESHOLD = 10000000; // 1,000만 원
+
+    // 진단 상태
+    const state = {
+      step: 1,
+      space: null,
+      symptoms: [],
+      pyeong: 20,
+      rate: 7.5,
+      lastPrescriptionText: ''
+    };
+
+    // 2. 위자드 인터랙션
+    function selectSpace(spaceKey, btn) {
+      state.space = spaceKey;
+      document.querySelectorAll('#step-1 .option-card').forEach(el => el.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateNavButtons();
+    }
+
+    function toggleSymptom(symKey, btn) {
+      const idx = state.symptoms.indexOf(symKey);
+      if (idx > -1) {
+        state.symptoms.splice(idx, 1);
+        btn.classList.remove('selected');
+      } else {
+        state.symptoms.push(symKey);
+        btn.classList.add('selected');
+      }
+      updateNavButtons();
+    }
+
+    function applyPreset(pyeong, btn) {
+      state.pyeong = pyeong;
+      document.getElementById('area-pyeong').value = pyeong;
+      document.querySelectorAll('.preset-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      updateSqmDisplay();
+      updateNavButtons();
+    }
+
+    function selectRate(rate, btn) {
+      state.rate = rate;
+      document.querySelectorAll('.cond-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function updateSqmDisplay() {
+      const sqm = state.pyeong * 3.3058;
+      document.getElementById('area-sqm-text').textContent = `≈ ${sqm.toFixed(1)} ㎡ (1평 = 3.3058㎡ 자동 환산)`;
+    }
+
+    document.getElementById('area-pyeong').addEventListener('input', function (e) {
+      const val = parseFloat(e.target.value);
+      state.pyeong = isNaN(val) || val < 0 ? 0 : val;
+      document.querySelectorAll('.preset-btn').forEach(el => {
+        el.classList.toggle('active', parseInt(el.dataset.preset, 10) === state.pyeong);
+      });
+      updateSqmDisplay();
+      updateNavButtons();
+    });
+
+    function updateNavButtons() {
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const label = document.getElementById('progress-label');
+      const stepPill = document.getElementById('progress-step');
+      const fill = document.getElementById('progress-fill');
+
+      prevBtn.style.display = state.step > 1 ? 'block' : 'none';
+      stepPill.textContent = `${state.step} / 3`;
+      fill.style.width = `${(state.step / 3) * 100}%`;
+
+      if (state.step === 1) {
+        label.textContent = '1단계 · 공간 유형 선택';
+        nextBtn.textContent = '다음 단계 →';
+        nextBtn.disabled = !state.space;
+      } else if (state.step === 2) {
+        label.textContent = '2단계 · 바닥 증상 선택';
+        nextBtn.textContent = '다음 단계 →';
+        nextBtn.disabled = state.symptoms.length === 0;
+      } else {
+        label.textContent = '3단계 · 면적 및 상태 입력';
+        nextBtn.textContent = '🩺 맞춤 처방전 발급받기';
+        nextBtn.disabled = !(state.pyeong > 0);
+      }
+    }
+
+    function nextStep() {
+      if (state.step < 3) {
+        document.getElementById(`step-${state.step}`).classList.remove('active');
+        state.step += 1;
+        document.getElementById(`step-${state.step}`).classList.add('active');
+        updateNavButtons();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        generatePrescription();
+      }
+    }
+
+    function prevStep() {
+      if (state.step > 1) {
+        document.getElementById(`step-${state.step}`).classList.remove('active');
+        state.step -= 1;
+        document.getElementById(`step-${state.step}`).classList.add('active');
+        updateNavButtons();
+      }
+    }
+
+    // 3. 최저가 용량 조합 알고리즘
+    function calculateOptimalCombo(product, requiredLiters) {
+      const target = Math.max(1, Math.ceil(requiredLiters));
+      const capMap = {};
+      product.capacities.forEach(c => { capMap[c.size] = c; });
+
+      let count1000 = Math.floor(target / 1000);
+      let rem = target % 1000;
+      let count200 = Math.floor(rem / 200);
+      rem = rem % 200;
+      let count20 = Math.floor(rem / 20);
+      rem = rem % 20;
+
+      let smallCombo = [];
+      let savingsTip = '';
+
+      if (rem > 0) {
+        let bestSmall = { cost: Infinity, c10: 0, c4: 0, c2: 0 };
+        for (let c10 = 0; c10 <= 2; c10++) {
+          for (let c4 = 0; c4 <= 5; c4++) {
+            for (let c2 = 0; c2 <= 10; c2++) {
+              const vol = c10 * 10 + c4 * 4 + c2 * 2;
+              if (vol >= rem) {
+                const cost = c10 * capMap[10].promo + c4 * capMap[4].promo + c2 * capMap[2].promo;
+                if (cost < bestSmall.cost) {
+                  bestSmall = { cost, c10, c4, c2 };
+                }
+              }
+            }
+          }
+        }
+
+        const price20 = capMap[20].promo;
+        if (price20 <= bestSmall.cost) {
+          count20 += 1;
+          const diff = bestSmall.cost - price20;
+          const smallDesc = [
+            bestSmall.c10 ? `10L×${bestSmall.c10}` : '',
+            bestSmall.c4 ? `4L×${bestSmall.c4}` : '',
+            bestSmall.c2 ? `2L×${bestSmall.c2}` : ''
+          ].filter(Boolean).join(' + ');
+
+          if (diff > 0) {
+            savingsTip = `💡 절약 팁: ${rem}L를 소용량(${smallDesc}, ${bestSmall.cost.toLocaleString()}원)으로 나누어 사는 것보다 20L 행사가(${price20.toLocaleString()}원) 1통이 ${diff.toLocaleString()}원 더 저렴합니다! (부가세 포함 기준)`;
+          }
+        } else {
+          if (bestSmall.c10) smallCombo.push({ size: 10, qty: bestSmall.c10 });
+          if (bestSmall.c4) smallCombo.push({ size: 4, qty: bestSmall.c4 });
+          if (bestSmall.c2) smallCombo.push({ size: 2, qty: bestSmall.c2 });
+        }
+      }
+
+      if (count20 >= 10) {
+        count200 += Math.floor(count20 / 10);
+        count20 = count20 % 10;
+      }
+      if (count200 >= 5) {
+        count1000 += Math.floor(count200 / 5);
+        count200 = count200 % 5;
+      }
+
+      const combo = [];
+      if (count1000 > 0) combo.push({ size: 1000, qty: count1000 });
+      if (count200 > 0) combo.push({ size: 200, qty: count200 });
+      if (count20 > 0) combo.push({ size: 20, qty: count20 });
+      combo.push(...smallCombo);
+
+      let regularTotal = 0;
+      let promoTotal = 0;
+      combo.forEach(item => {
+        regularTotal += capMap[item.size].regular * item.qty;
+        promoTotal += capMap[item.size].promo * item.qty;
+      });
+
+      return { target, combo, regularTotal, promoTotal, savingsTip };
+    }
+
+    // 4. 처방전 생성 로직
+    function generatePrescription() {
+      const sqm = state.pyeong * 3.3058;
+      const requiredLiters = Math.ceil(sqm / state.rate);
+      const hasDust = state.symptoms.includes('dust');
+      const hasStain = state.symptoms.includes('stain');
+      const hasEpoxy = state.symptoms.includes('epoxy');
+      const hasDull = state.symptoms.includes('dull');
+      const isProCase = hasEpoxy || state.pyeong >= 100;
+
+      // 상담 참고번호(저장되지 않는 참고용 번호·날짜 기준) 및 날짜
+      const now = new Date();
+      const pad2 = n => String(n).padStart(2, '0');
+      const dateStr = `${now.getFullYear()}.${pad2(now.getMonth() + 1)}.${pad2(now.getDate())}`;
+      const rxNo = `RX-${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}`;
+
+      document.getElementById('rx-no').textContent = `상담 참고번호: ${rxNo}`;
+      document.getElementById('rx-date').textContent = dateStr;
+      document.getElementById('rx-space').textContent = SPACE_LABELS[state.space];
+      document.getElementById('rx-area').textContent = `${state.pyeong.toLocaleString()}평 (${sqm.toFixed(1)}㎡)`;
+      document.getElementById('rx-symptoms').textContent = state.symptoms.map(s => SYMPTOM_LABELS[s]).join(', ');
+
+      // 1) 원인 진단 문구
+      let diagText = '';
+      if (hasEpoxy) {
+        diagText = '기존 에폭시 도장은 콘크리트 위에 얇은 막을 덮는 방식이라 습기와 하중이 쌓이면 들뜨고 벗겨질 수밖에 없습니다. 다시 에폭시를 덧칠해도 같은 문제가 반복되므로, 근본적인 콘크리트 표면 연삭 및 침투 강화가 필요합니다.';
+      } else if (state.pyeong >= 100) {
+        diagText = `${state.pyeong.toLocaleString()}평 이상의 대형 현장은 단순 셀프 도포만으로는 균일한 강도와 내구성을 확보하기 어렵습니다. 전문 연삭 장비와 침투 강화 공정을 결합한 DF 콘크리트 폴리싱으로 한 번에 장기 내구성을 갖춘 바닥을 구축하는 것이 비용 면에서 훨씬 경제적입니다.`;
+      } else if (hasDust && (hasStain || hasDull)) {
+        diagText = '콘크리트 표면의 미세 구멍(공극)이 열려 있어 마찰 시 하얀 시멘트 가루(분진)가 발생하고, 그 구멍 사이로 음료나 기름때가 깊숙이 스며드는 상태입니다. 1단계로 속을 단단히 채워 분진을 잡고, 2단계로 표면을 보호해 오염과 광택을 동시에 해결해야 합니다.';
+      } else if (hasDust) {
+        diagText = '콘크리트 표층의 약한 시멘트 껍질(레이턴스)과 미세 구멍 때문에 청소해도 하얀 분진이 계속 올라오는 상태입니다. 표면을 덮는 코팅 대신, 콘크리트 속으로 깊숙이 스며들어 내부를 돌처럼 굳혀주는 침투성 표면강화제가 정확한 해답입니다.';
+      } else {
+        diagText = '바닥 표면의 미세 공극이 외부 오염에 노출되어 커피·기름때가 스며들고 바닥이 칙칙해 보이는 상태입니다. 전용 실러(보호제)로 표면을 얇고 단단하게 코팅해 주면 오염 침투를 막고 은은한 광택을 오래 유지할 수 있습니다.';
+      }
+      document.getElementById('rx-diagnosis').textContent = diagText;
+
+      // 2) 처방 자재 리스트 결정
+      const prescribedIds = [];
+      if (state.space === 'cafe') {
+        if (hasDust) {
+          prescribedIds.push('creteli');
+          if (hasStain || hasDull) prescribedIds.push('ultrasealer');
+        } else {
+          prescribedIds.push('ultrasealer');
+        }
+      } else {
+        if (hasDust && (hasStain || hasDull)) {
+          prescribedIds.push('licrete', 'ultrasealer');
+        } else if (hasDust) {
+          prescribedIds.push('licrete');
+        } else {
+          prescribedIds.push('ultrasealer');
+        }
+      }
+
+      const rxAreaEl = document.getElementById('rx-prescription-area');
+      let summaryTextLines = [];
+
+      if (isProCase) {
+        // 전문 시공 + 사전 테스트용 소량 처방
+        const testProductId = state.space === 'cafe' ? 'creteli' : 'licrete';
+        const testProd = PRODUCTS[testProductId];
+        const cap2L = testProd.capacities.find(c => c.size === 2);
+        const cap4L = testProd.capacities.find(c => c.size === 4);
+
+        rxAreaEl.innerHTML = `
+          <div class="pro-card">
+            <span class="pro-badge">🏆 최우선 권장 처방</span>
+            <div class="pro-title">DF 콘크리트 폴리싱 전문 시공 <span style="display:block; font-size:14px; font-weight:700; color:#D8ECBC; margin-top:4px;">경남 지역 사진 사전 확인 후 방문 상담 협의</span></div>
+            <p class="pro-desc">에폭시 재시공은 2~5년마다 철거와 휴업 손실이 반복됩니다. 닥터프로아 DF 콘크리트 폴리싱은 바닥 자체를 연마·강화해 장기 사용을 목표로 설계된 공법입니다 (사용 환경·하중에 따라 차이).</p>
+            <ul class="pro-points">
+              <li>✅ 기존 에폭시 철거 및 노후 바닥 면갈이부터 광택 마감까지 원스톱</li>
+              <li>✅ 저취·실내외 안전성을 고려한 공법 (현장 조건별 안내)</li>
+              <li>✅ 창원·김해·양산 등 경남 지역 사진 사전 확인 후 방문 상담 협의 및 맞춤 견적</li>
+            </ul>
+          </div>
+
+          <div class="test-box">
+            <div class="test-title">🧪 [선택] 사전 테스트용 소량 셀프 체험 처방 (5~10평 구간 · 부가세 포함)</div>
+            <p class="test-desc">전체 시공 전 효과를 직접 눈으로 확인하고 싶다면, 먼지가 가장 심한 구역에 소량으로 먼저 테스트해 보실 수 있습니다.</p>
+            <div class="prod-combo-box" style="margin-top:0;">
+              <div class="prod-combo-row">
+                <strong>${testProd.shortName} 2L (약 3~6평 테스트)</strong>
+                <strong>${cap2L.promo.toLocaleString()}원</strong>
+              </div>
+              <div class="prod-combo-row">
+                <strong>${testProd.shortName} 4L (약 6~12평 테스트)</strong>
+                <strong>${cap4L.promo.toLocaleString()}원</strong>
+              </div>
+              <div style="font-size:11.5px; color:#6B7280; margin-top:6px;">※ 표시 금액은 부가세 포함이며, 1,000만 원 미만 주문은 본사 직배송(착불) 출고</div>
+            </div>
+          </div>
+        `;
+
+        summaryTextLines = [
+          `• 최우선 처방: DF 콘크리트 폴리싱 전문 시공 + 경남 지역 사진 사전 확인 후 방문 상담 협의`,
+          `• 선택 테스트 자재(부가세 포함): ${testProd.shortName} 2L(${cap2L.promo.toLocaleString()}원) 또는 4L(${cap4L.promo.toLocaleString()}원)`
+        ];
+      } else {
+        // 자재 셀프 관리 처방
+        let grandPromo = 0;
+        let grandRegular = 0;
+
+        const cardsHtml = prescribedIds.map((pid, idx) => {
+          const prod = PRODUCTS[pid];
+          const opt = calculateOptimalCombo(prod, requiredLiters);
+          grandPromo += opt.promoTotal;
+          grandRegular += opt.regularTotal;
+
+          const hasDiscount = opt.promoTotal < opt.regularTotal;
+          const stepLabel = prescribedIds.length === 2 ? `${idx + 1}단계 처방` : '단독 집중 처방';
+          const comboStr = opt.combo.map(i => `${i.size}L × ${i.qty}통`).join(' + ');
+
+          summaryTextLines.push(`• ${stepLabel}: ${prod.shortName} [${comboStr}] — ${opt.promoTotal.toLocaleString()}원 (부가세 포함)`);
+
+          return `
+            <div class="product-rx-card">
+              <div class="prod-header">
+                <div>
+                  <span class="prod-step-tag">${stepLabel}</span>
+                  <div class="prod-name">${prod.name}</div>
+                  <div class="prod-role">${prod.role}</div>
+                </div>
+              </div>
+
+              <div class="prod-combo-box">
+                <div class="prod-combo-row">
+                  <span>예상 필요 용량 (${state.rate}㎡/L 기준)</span>
+                  <strong>약 ${opt.target}L</strong>
+                </div>
+                <div class="prod-combo-row">
+                  <span>추천 최저가 조합</span>
+                  <strong>${comboStr} ${hasDiscount ? '<span class="promo-tag">행사가 적용</span>' : ''}</strong>
+                </div>
+                <div class="prod-combo-row" style="margin-top:6px; padding-top:6px; border-top:1px solid #E2E8F0;">
+                  <span>예상 자재 금액 (부가세 포함)</span>
+                  <strong style="font-size:15px; color:#183124;">${opt.promoTotal.toLocaleString()}원</strong>
+                </div>
+              </div>
+              ${opt.savingsTip ? `<div class="savings-tip">${opt.savingsTip}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const totalSaved = grandRegular - grandPromo;
+        const shippingText = grandPromo >= FREE_SHIPPING_THRESHOLD
+          ? '🎉 1,000만 원 이상 주문으로 무료배송 대상입니다. (본사 직배송)'
+          : '🚚 1,000만 원 미만 주문은 본사 직배송(착불)으로 출고됩니다. (세금계산서 발행 가능)';
+
+        rxAreaEl.innerHTML = `
+          <div class="product-rx-list">${cardsHtml}</div>
+          <div class="total-summary">
+            <div class="total-row">
+              <span class="total-label">총 예상 자재 금액 (부가세 포함) ${totalSaved > 0 ? `· 행사가 ${totalSaved.toLocaleString()}원 절약` : ''}</span>
+              <span class="total-price">${grandPromo.toLocaleString()}원</span>
+            </div>
+            <div class="shipping-note">${shippingText}</div>
+          </div>
+        `;
+
+        summaryTextLines.push(`• 총 예상 금액(부가세 포함): ${grandPromo.toLocaleString()}원 (${grandPromo >= FREE_SHIPPING_THRESHOLD ? '무료배송' : '본사 직배송 착불'})`);
+      }
+
+      // 3) 3단계 도포 가이드 (전문 시공 권장 시에는 사전 테스트용 안내로 분기)
+      document.getElementById('rx-guide-title').textContent = isProCase
+        ? '사전 테스트용 3단계 도포 가이드 (전체 시공 전 선택)'
+        : '초보자도 따라 하는 3단계 셀프 도포 가이드';
+      const guideEl = document.getElementById('rx-guide-list');
+      if (!isProCase && prescribedIds.length === 2) {
+        const p1Name = PRODUCTS[prescribedIds[0]].shortName;
+        const p2Name = PRODUCTS[prescribedIds[1]].shortName;
+        guideEl.innerHTML = `
+          <div class="guide-item"><span class="guide-step">STEP 1</span><div class="guide-text"><strong>바닥 청소(전처리):</strong> 먼지, 기름때, 들뜬 시멘트 껍질(레이턴스)을 깨끗이 청소하고 물기를 완전히 말립니다.</div></div>
+          <div class="guide-item"><span class="guide-step">STEP 2</span><div class="guide-text"><strong>1차 강화제(${p1Name}) 도포:</strong> 압축 분무기나 극세사 밀대로 골고루 뿌린 뒤, 바닥이 <strong>최소 30분 이상 촉촉하게 젖은 상태</strong>를 유지해 깊숙이 침투시킵니다.</div></div>
+          <div class="guide-item"><span class="guide-step">STEP 3</span><div class="guide-text"><strong>2차 보호제(${p2Name}) 마감:</strong> 강화제가 충분히 건조된 후 극세사 밀대로 얇고 고르게 펴 발라 오염 차단과 광택을 완성합니다.</div></div>
+        `;
+      } else {
+        // 전문 시공 권장(테스트 처방) 시에는 테스트용 자재 안내를 우선한다
+        const guideProductId = isProCase ? (state.space === 'cafe' ? 'creteli' : 'licrete') : prescribedIds[0];
+        const pName = PRODUCTS[guideProductId].shortName;
+        const isSealerOnly = guideProductId === 'ultrasealer';
+        guideEl.innerHTML = `
+          <div class="guide-item"><span class="guide-step">STEP 1</span><div class="guide-text"><strong>바닥 청소(전처리):</strong> 약품이 잘 스며들도록 바닥의 먼지와 이물질, 기름때를 깨끗이 제거하고 건조합니다.</div></div>
+          <div class="guide-item"><span class="guide-step">STEP 2</span><div class="guide-text"><strong>${pName} 골고루 도포:</strong> 압축 분무기나 극세사 밀대를 이용해 뭉침 없이 바닥 전체에 균일하게 도포합니다.</div></div>
+          <div class="guide-item"><span class="guide-step">STEP 3</span><div class="guide-text"><strong>${isSealerOnly ? '건조 및 마감:' : '30분 침투 유지:'}</strong> ${isSealerOnly ? '1차 도포 후 약 30분 건조 뒤 필요시 2차 얇게 덧바르면 오염 방어력과 광택이 더욱 높아집니다.' : '약품이 콘크리트 속으로 충분히 반응하도록 <strong>최소 30분 이상 젖은 상태를 유지</strong>한 뒤 자연 건조합니다.'}</div></div>
+        `;
+      }
+
+      // 복사용 텍스트 저장
+      state.lastPrescriptionText = [
+        `[닥터프로아 경남지사 30초 바닥 닥터 처방전]`,
+        `상담 참고번호: ${rxNo} (${dateStr})`,
+        `• 공간: ${SPACE_LABELS[state.space]}`,
+        `• 면적: ${state.pyeong}평 (${sqm.toFixed(1)}㎡)`,
+        `• 증상: ${state.symptoms.map(s => SYMPTOM_LABELS[s]).join(', ')}`,
+        ...summaryTextLines,
+        `※ 위 처방전 기준으로 상담/발주 문의드립니다.`
+      ].join('\n');
+
+      // 화면 전환
+      document.getElementById('wizard-card').style.display = 'none';
+      document.getElementById('result-section').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. 복사 및 문자 상담 연결
+    function copyAndSms() {
+      copyToClipboard(state.lastPrescriptionText).then(copied => {
+        if (copied) {
+          showToast('처방전이 복사되었습니다! 문자 앱에 붙여넣기 하세요.');
+        } else {
+          showToast('자동 복사가 어려워요. 처방전을 길게 눌러 복사해 주세요.');
+        }
+        setTimeout(() => {
+          window.location.href = 'sms:010-4724-7706';
+        }, copied ? 650 : 1100);
+      });
+    }
+
+    // 클립보드 API 우선, 실패 시 textarea + execCommand fallback
+    function copyToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text)
+          .then(() => true)
+          .catch(() => fallbackCopy(text));
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetWizard() {
+      state.step = 1;
+      state.space = null;
+      state.symptoms = [];
+      state.pyeong = 20;
+      state.rate = 7.5;
+
+      document.querySelectorAll('.option-card').forEach(el => el.classList.remove('selected'));
+      document.querySelectorAll('.preset-btn').forEach(el => {
+        el.classList.toggle('active', parseInt(el.dataset.preset, 10) === 20);
+      });
+      document.querySelectorAll('.cond-btn').forEach(el => {
+        el.classList.toggle('active', parseFloat(el.dataset.rate) === 7.5);
+      });
+      document.getElementById('area-pyeong').value = 20;
+      updateSqmDisplay();
+
+      document.querySelectorAll('.step-panel').forEach(el => el.classList.remove('active'));
+      document.getElementById('step-1').classList.add('active');
+      document.getElementById('result-section').classList.remove('active');
+      document.getElementById('wizard-card').style.display = 'block';
+      updateNavButtons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    // 초기화
+    updateSqmDisplay();
+    updateNavButtons();
+  </script>
+</body>
+</html>
