@@ -88,6 +88,9 @@
   .methods button.on span{color:var(--orange-d);font-weight:700}
   .assume{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:480px){.assume{grid-template-columns:1fr}}
+  .assume .fld{min-width:0}
+  .assume .fld.wide{grid-column:1/-1}
+  .assume .fld label{display:block;font-size:.8rem;font-weight:700;color:var(--sub);margin:0 0 6px 2px}
   .assume .box{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;min-width:0}
   .assume input,.assume select{flex:1;width:100%;border:0;background:none;color:var(--ink);font-weight:700;min-width:0;outline:none}
   .assume .unit{color:var(--sub);font-size:.88rem;white-space:nowrap}
@@ -202,7 +205,7 @@
       <div class="calc-grid">
         <div>
           <h2>40년 비용 계산기</h2>
-          <p class="hint">숫자를 바꾸면 결과가 즉시 다시 계산됩니다.</p>
+          <p class="hint">숫자를 바꾸면 결과가 즉시 다시 계산됩니다. 기본값은 공식 홈페이지와 같은 40년 생애주기 기준입니다.</p>
 
           <label class="f" for="area">바닥 면적</label>
           <div class="area-row">
@@ -224,23 +227,32 @@
 
           <label class="f">에폭시 가정 — 현장 견적대로 바꿔보세요</label>
           <div class="assume">
-            <div>
-              <div class="box"><input id="epoxyPrice" type="number" inputmode="numeric" value="25000" min="0" step="1000" aria-label="에폭시 제곱미터당 단가"><span class="unit">원/㎡</span></div>
+            <div class="fld">
+              <label for="epoxyPrice">초기 시공 단가</label>
+              <div class="box"><input id="epoxyPrice" type="number" inputmode="numeric" value="28000" min="0" step="1000" aria-label="에폭시 초기 시공 단가"><span class="unit">원/㎡</span></div>
             </div>
-            <div>
+            <div class="fld">
+              <label for="epoxyRedo">재도장 1회 단가</label>
+              <div class="box"><input id="epoxyRedo" type="number" inputmode="numeric" value="10000" min="0" step="1000" aria-label="에폭시 재도장 1회 단가"><span class="unit">원/㎡</span></div>
+            </div>
+            <div class="fld wide">
+              <label for="epoxyCycle">재도장 주기</label>
               <div class="box">
                 <select id="epoxyCycle" aria-label="에폭시 재도장 주기">
                   <option value="3">3년마다 재도장</option>
                   <option value="4">4년마다 재도장</option>
-                  <option value="5" selected>5년마다 재도장</option>
+                  <option value="5">5년마다 재도장</option>
                   <option value="7">7년마다 재도장</option>
+                  <option value="8" selected>8년마다 재도장 (홈페이지 기준)</option>
+                  <option value="10">10년마다 재도장</option>
                 </select>
               </div>
             </div>
           </div>
-          <p class="note">에폭시 단가 기본값은 비교용 예시입니다. 받으신 견적 단가와 실제 재도장 주기를 넣으면 내 현장 숫자가 됩니다.
-            폴리싱은 1회 시공 후 10년마다 표면 관리(3,000원/㎡ 가정)를 포함해 계산합니다.</p>
-          <p class="note">모든 단가와 금액은 부가세 별도 기준입니다. 공식 홈페이지 첫 화면의 요약 계산(에폭시 3mm 8년 주기 · 40년 총 68,000원/㎡ 대 P-Crete 스탠다드 45,000원/㎡)과는 가정이 달라 같은 면적도 금액이 다를 수 있습니다.</p>
+          <p class="note">기본 가정은 공식 홈페이지와 같은 <b>현대건설 Tech Expo 40년 생애주기 기준</b>입니다 — 에폭시 3mm 초기 28,000원/㎡ + 8년 주기 재시공 4회(8·16·24·32년차, 회당 10,000원/㎡) = <b>68,000원/㎡</b>.
+            받으신 견적 단가와 실제 재도장 주기를 넣으면 내 현장 숫자가 됩니다.</p>
+          <p class="note">폴리싱은 초기 시공 후 8년 주기 실링 보수 4회를 반영합니다. 스탠다드(초기 25,000원/㎡)는 회당 5,000원/㎡로 40년 총 <b>45,000원/㎡</b>이며, 다른 공법은 스탠다드와 같은 비율(초기 단가의 20%)로 가정했습니다. 40년차 종료 시점의 보수는 포함하지 않습니다.</p>
+          <p class="note">모든 단가와 금액은 부가세 별도 기준입니다. 기본값 그대로면 공식 홈페이지 첫 화면의 요약 계산과 같은 숫자가 나옵니다.</p>
         </div>
 
         <div class="result" aria-live="polite">
@@ -315,6 +327,7 @@
       <div class="price"><h3>뷰티</h3><div class="p">32,000<small>원/㎡</small></div><p>고객이 직접 보는 공간, 광택과 마감 중시</p></div>
     </div>
     <p class="price-note">기준 단가는 모두 부가세 별도(원/㎡)입니다. 최소 시공 면적 1,000㎡. 최종 견적은 기존 에폭시 제거 범위, 크랙·파손 정도, 바닥 평활도, 야간 작업 여부에 따라 달라집니다.
+      40년 비교의 스탠다드 기본 가정은 초기 25,000원/㎡ + 8년 주기 실링 보수 4회(회당 5,000원/㎡) = 45,000원/㎡입니다.
       1,000㎡ 이하 작은 공간은 분진 방지·표면 강화 약품을 2L 소용량부터 시험해 보실 수 있습니다.
       <a class="inline-link" href="https://drfloor27.com/store/" target="_blank" rel="noopener noreferrer">자재 스토어에서 소용량 약품 보기 ↗</a></p>
   </section>
@@ -377,14 +390,14 @@
     {name:"스탠다드",price:25000},
     {name:"뷰티",price:32000}
   ];
-  var YEARS=40, CARE_PRICE=3000, CARE_CYCLE=10;
-  var state={area:1000, method:2, epoxyPrice:25000, epoxyCycle:5};
+  var YEARS=40, SEAL_CYCLE=8, SEAL_RATE=0.2; // 실링 보수 1회 = 초기 시공 단가의 20% (스탠다드 25,000 → 5,000원/㎡)
+  var state={area:1000, method:2, epoxyPrice:28000, epoxyRedo:10000, epoxyCycle:8};
   var $=function(id){return document.getElementById(id)};
   var nf=new Intl.NumberFormat("ko-KR");
 
   function won(v){
     if(v>=1e8){var e=v/1e8;return (Math.round(e*100)/100).toLocaleString("ko-KR")+"억 원"}
-    if(v>=1e4)return nf.format(Math.round(v/1e4))+"만 원";
+    if(v>=1e4)return nf.format(Math.round(v/1e4*10)/10)+"만 원";
     return nf.format(Math.round(v))+"원";
   }
 
@@ -410,20 +423,20 @@
 
   function calc(){
     var a=state.area, m=METHODS[state.method];
-    var epoxyCount=Math.ceil(YEARS/state.epoxyCycle);           // 0년차 포함 시공 횟수
-    var epoxyTotal=a*state.epoxyPrice*epoxyCount;
-    var careCount=Math.floor((YEARS-1)/CARE_CYCLE);              // 10·20·30년차 관리
-    var polishTotal=a*m.price + a*CARE_PRICE*careCount;
+    var recoats=Math.floor((YEARS-1)/state.epoxyCycle);         // 8년 주기 → 8·16·24·32년차 4회 (40년차 미포함)
+    var epoxyTotal=a*(state.epoxyPrice + recoats*state.epoxyRedo);
+    var seals=Math.floor((YEARS-1)/SEAL_CYCLE);                  // 8·16·24·32년차 실링 보수 4회
+    var sealPrice=m.price*SEAL_RATE;
+    var polishTotal=a*(m.price + seals*sealPrice);
     // 누적 곡선 (연도별)
     var ep=[],po=[],cross=null;
     for(var y=0;y<=YEARS;y++){
-      var e=a*state.epoxyPrice*(Math.floor(y/state.epoxyCycle)+1);
-      if(y===YEARS)e=epoxyTotal;
-      var p=a*m.price + a*CARE_PRICE*Math.min(careCount,Math.floor(y/CARE_CYCLE));
+      var e=a*(state.epoxyPrice + Math.min(recoats,Math.floor(y/state.epoxyCycle))*state.epoxyRedo);
+      var p=a*(m.price + Math.min(seals,Math.floor(y/SEAL_CYCLE))*sealPrice);
       ep.push(e);po.push(p);
       if(cross===null&&y>0&&p<e)cross=y;
     }
-    return {m:m,epoxyCount:epoxyCount,epoxyTotal:epoxyTotal,careCount:careCount,
+    return {m:m,recoats:recoats,epoxyTotal:epoxyTotal,seals:seals,sealPrice:sealPrice,
             polishTotal:polishTotal,ep:ep,po:po,cross:cross};
   }
 
@@ -469,18 +482,18 @@
     }
     $("epoxyTotal").textContent=won(r.epoxyTotal);
     $("epoxyDetail").innerHTML=
-      "<li>1회 "+won(a*state.epoxyPrice)+" ("+nf.format(state.epoxyPrice)+"원/㎡)</li>"+
-      "<li>40년간 총 "+r.epoxyCount+"회 시공 ("+state.epoxyCycle+"년 주기)</li>"+
+      "<li>초기 "+won(a*state.epoxyPrice)+" ("+nf.format(state.epoxyPrice)+"원/㎡)</li>"+
+      "<li>재도장 "+r.recoats+"회 · "+state.epoxyCycle+"년 주기</li>"+
       "<li>연평균 "+won(r.epoxyTotal/YEARS)+"</li>";
     $("polishName").textContent="폴리싱 · "+r.m.name;
     $("polishTotal").textContent=won(r.polishTotal);
     $("polishDetail").innerHTML=
-      "<li>1회 시공 "+won(a*r.m.price)+" ("+nf.format(r.m.price)+"원/㎡)</li>"+
-      "<li>표면 관리 "+r.careCount+"회 포함 (10년 주기)</li>"+
+      "<li>초기 "+won(a*r.m.price)+" ("+nf.format(r.m.price)+"원/㎡)</li>"+
+      "<li>실링 "+r.seals+"회 · 8년 주기</li>"+
       "<li>연평균 "+won(r.polishTotal/YEARS)+"</li>";
     $("colEpoxy").className="col"+(save<0?" win":"");
     $("colPolish").className="col"+(save>=0?" win":"");
-    $("crossNote").textContent=r.cross?("폴리싱이 싸지는 시점: 약 "+r.cross+"년차"):"";
+    $("crossNote").textContent=r.cross===1?"폴리싱이 처음부터 더 저렴":(r.cross?("폴리싱이 싸지는 시점: 약 "+r.cross+"년차"):"");
     drawChart(r);
     state._r=r; state._save=save;
   }
@@ -505,6 +518,9 @@
   $("epoxyPrice").addEventListener("input",function(){
     state.epoxyPrice=Math.max(0,+$("epoxyPrice").value||0);render();
   });
+  $("epoxyRedo").addEventListener("input",function(){
+    state.epoxyRedo=Math.max(0,+$("epoxyRedo").value||0);render();
+  });
   $("epoxyCycle").addEventListener("change",function(){
     state.epoxyCycle=+$("epoxyCycle").value;render();
   });
@@ -513,9 +529,10 @@
     var r=state._r;
     var text="[40년 비용 계산 결과 · 부가세 별도]\n"+
       "면적 "+nf.format(state.area)+"㎡ (약 "+nf.format(Math.round(state.area/3.3058))+"평)\n"+
-      "에폭시 ("+nf.format(state.epoxyPrice)+"원/㎡, "+state.epoxyCycle+"년 주기, 총 "+r.epoxyCount+"회): 40년 "+won(r.epoxyTotal)+"\n"+
-      "폴리싱 "+r.m.name+" ("+nf.format(r.m.price)+"원/㎡, 표면 관리 "+r.careCount+"회 포함): 40년 "+won(r.polishTotal)+"\n"+
+      "에폭시 3mm (초기 "+nf.format(state.epoxyPrice)+"원/㎡ + 재도장 "+r.recoats+"회×"+nf.format(state.epoxyRedo)+"원/㎡ · "+state.epoxyCycle+"년 주기): 40년 "+won(r.epoxyTotal)+"\n"+
+      "폴리싱 "+r.m.name+" (초기 "+nf.format(r.m.price)+"원/㎡ + 실링 보수 "+r.seals+"회×"+nf.format(r.sealPrice)+"원/㎡ · 8년 주기): 40년 "+won(r.polishTotal)+"\n"+
       (state._save>=0?("40년 절감액: "+won(state._save)):"이 가정에서는 에폭시가 "+won(-state._save)+" 유리")+
+      "\n기본 가정: 현대건설 Tech Expo 40년 생애주기 기준 (에폭시 3mm 68,000원/㎡ vs P-Crete 스탠다드 45,000원/㎡, 40년차 미포함)"+
       "\n모든 금액 부가세 별도 · 입력한 가정 기준 비교용 추정치\n현장 사진과 함께 상담 부탁드립니다.\n닥터프로아 경남지사 010-4724-7706 · drfloor27@gmail.com";
     var copied=$("copied"), timer=null;
     function show(ok){
